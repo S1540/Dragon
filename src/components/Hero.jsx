@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import Services from "./services/Services";
 import DragonMark from "./DragonMark";
 import Strengths from "./strengths/Strengths";
+import OurWork from "./work/OurWork";
 import PreviewModeSweep from "./PreviewModeSweep";
 const Earth = dynamic(() => import("./Earth"), { ssr: false });
 const navigationItems = [
@@ -138,6 +139,34 @@ export default function Hero() {
   const cursor = useRef(null);
   const ripple = useRef(null);
   const interaction = useRef({ pulse: 0 });
+  const clickBursts = useRef(new Set());
+  useEffect(() => {
+    const bursts = clickBursts.current;
+    return () => { bursts.forEach(burst => burst.remove()); bursts.clear(); };
+  }, []);
+  function scatterClickDots(event) {
+    if (!event.detail || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const burst = document.createElement('div');
+    burst.className = 'click-particles';
+    burst.setAttribute('aria-hidden', 'true');
+    burst.style.left = `${event.clientX}px`;
+    burst.style.top = `${event.clientY}px`;
+    const bursts = clickBursts.current;
+    if (bursts.size >= 6) { const oldest = bursts.values().next().value; oldest.remove(); bursts.delete(oldest); }
+    bursts.add(burst);
+    (event.target.closest('dialog[open]') || document.body).appendChild(burst);
+    const animations = Array.from({ length: 8 }, (_, index) => {
+      const dot = document.createElement('i');
+      burst.appendChild(dot);
+      const angle = index * Math.PI / 4;
+      const distance = index % 2 ? 29 : 37;
+      return dot.animate([
+        { transform:'translate(-50%, -50%) scale(1)', opacity:.95 },
+        { transform:`translate(calc(-50% + ${Math.cos(angle) * distance}px), calc(-50% + ${Math.sin(angle) * distance}px)) scale(.15)`, opacity:0 },
+      ], { duration:580, easing:'cubic-bezier(.16,1,.3,1)', fill:'forwards' }).finished.catch(() => {});
+    });
+    Promise.all(animations).then(() => { burst.remove(); bursts.delete(burst); });
+  }
   function moveCursor(event) {
     if (event.pointerType !== "mouse" || !cursor.current) return;
     cursor.current.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0)`;
@@ -188,6 +217,7 @@ export default function Hero() {
   return (
     <main
       id="top"
+      onClick={scatterClickDots}
       onPointerMove={moveCursor}
       onPointerLeave={() => {
         if (cursor.current) cursor.current.dataset.visible = "false";
@@ -376,6 +406,7 @@ export default function Hero() {
         }}
       />
       <Strengths />
+      <OurWork />
       <dialog
         ref={dialog}
         className="hero-dialog"
