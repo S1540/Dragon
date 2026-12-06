@@ -1,0 +1,174 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { services, pricingNote } from "@/components/services/data";
+import PricingNote from "@/components/services/PricingNote";
+import StructuredData from "@/components/StructuredData";
+import { serviceDetails } from "@/lib/service-details";
+import { organization, serviceSchema } from "@/lib/structured-data";
+import { site, absoluteUrl, pageMetadata } from "@/lib/site";
+
+export function generateStaticParams() {
+  return services.map((service) => ({ slug: service.pageSlug }));
+}
+
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  const service = services.find((item) => item.pageSlug === slug);
+  if (!service) notFound();
+  return pageMetadata(
+    `${service.title} from ${service.price} | Dragon Media`,
+    `${serviceDetails[service.slug].summary} Starting estimate ${service.price}; final pricing is negotiable based on your requirements.`,
+    `/services/${slug}`,
+  );
+}
+
+export default async function ServicePage({ params }) {
+  const { slug } = await params;
+  const service = services.find((item) => item.pageSlug === slug);
+  if (!service) notFound();
+  const details = serviceDetails[service.slug];
+  const path = `/services/${slug}`;
+  const schema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      organization,
+      serviceSchema(service),
+      {
+        "@type": "WebPage",
+        "@id": `${absoluteUrl(path)}#webpage`,
+        url: absoluteUrl(path),
+        name: details.title,
+        description: details.summary,
+        mainEntity: { "@id": `${absoluteUrl(path)}#service` },
+        publisher: { "@id": `${site.url}/#organization` },
+        inLanguage: "en",
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: absoluteUrl("/"),
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Services",
+            item: absoluteUrl("/services"),
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: service.title,
+            item: absoluteUrl(path),
+          },
+        ],
+      },
+    ],
+  };
+  return (
+    <main id="service-content" className="service-content">
+      <StructuredData data={schema} />
+      <nav className="service-breadcrumb" aria-label="Breadcrumb">
+        <Link href="/">Home</Link>
+        <span aria-hidden="true">/</span>
+        <Link href="/services">Services</Link>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{service.label}</span>
+      </nav>
+      <section className="service-page-intro" aria-labelledby="service-title">
+        <p className="service-eyebrow">
+          DRAGON MEDIA / {service.label.toUpperCase()}
+        </p>
+        <h1 id="service-title">{details.title}</h1>
+        <p>{details.summary}</p>
+        <div className="service-intro-actions">
+          <p className="service-price" aria-describedby="service-pricing-note">
+            <span>Starting at</span>
+            <strong>{service.price}</strong>
+            <small>Indicative estimate in INR</small>
+          </p>
+          <Link className="service-button" href="/#project">
+            Discuss your requirements <span aria-hidden="true">↗</span>
+          </Link>
+        </div>
+        <PricingNote id="service-pricing-note" />
+      </section>
+      <div className="service-detail-grid">
+        <section
+          className="service-detail-section"
+          aria-labelledby="scope-heading"
+        >
+          <h2 id="scope-heading">What we can help with</h2>
+          <p>{service.description}</p>
+          <ul className="service-capabilities">
+            {service.capabilities.map((capability) => (
+              <li key={capability}>{capability}</li>
+            ))}
+          </ul>
+          <p className="service-muted">
+            These are available service areas. Your proposal defines the
+            deliverables included in your agreed price.
+          </p>
+        </section>
+        <section
+          className="service-detail-section"
+          aria-labelledby="audience-heading"
+        >
+          <h2 id="audience-heading">Who this is for</h2>
+          <p>{details.audience}</p>
+          <h3>How we approach the work</h3>
+          <p>{details.approach}</p>
+        </section>
+      </div>
+      <section
+        className="service-detail-section"
+        aria-labelledby="cost-heading"
+      >
+        <h2 id="cost-heading">What affects your final quote?</h2>
+        <p>
+          The starting estimate is a conversation starter. A simpler scope can
+          cost less; additional features or work can cost more. Share your
+          priorities and budget so we can discuss a suitable scope.
+        </p>
+        <ul className="service-cost-factors">
+          {details.factors.map((factor) => (
+            <li key={factor}>{factor}</li>
+          ))}
+        </ul>
+      </section>
+      <section
+        className="service-detail-section service-faq"
+        aria-labelledby="faq-heading"
+      >
+        <h2 id="faq-heading">Questions before you start</h2>
+        <details open>
+          <summary>
+            How much do {service.label.toLowerCase()} services cost?
+          </summary>
+          <p>
+            The indicative starting estimate is {service.price}. {pricingNote}
+          </p>
+        </details>
+        {details.faqs.map(([question, answer]) => (
+          <details key={question}>
+            <summary>{question}</summary>
+            <p>{answer}</p>
+          </details>
+        ))}
+      </section>
+      <section className="service-page-cta" aria-labelledby="discuss-heading">
+        <h2 id="discuss-heading">Tell us what your business needs.</h2>
+        <p>
+          Share your goals, essential features and budget. We can discuss a
+          scope and price that reflect your requirements.
+        </p>
+        <Link className="service-button" href="/#project">
+          Start a project brief <span aria-hidden="true">↗</span>
+        </Link>
+      </section>
+    </main>
+  );
+}

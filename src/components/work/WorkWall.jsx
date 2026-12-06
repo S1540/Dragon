@@ -36,7 +36,7 @@ function roundedShape(w, h, r) {
   return s;
 }
 
-export default function WorkWall({ active, onReady, onOpen, paused }) {
+export default function WorkWall({ active, onReady, onOpen, paused, mobile = false }) {
   const host = useRef(null);
   const category = useRef(active);
   const runtime = useRef(null);
@@ -53,7 +53,7 @@ export default function WorkWall({ active, onReady, onOpen, paused }) {
     const resources = new Set();
     const keep = resource => { resources.add(resource); return resource; };
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, mobile ? 1.25 : 1.5));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.15;
@@ -67,19 +67,20 @@ export default function WorkWall({ active, onReady, onOpen, paused }) {
     scene.add(new THREE.HemisphereLight(0xe5edf2, 0x02080d, 1.6));
     const key = new THREE.DirectionalLight(0xe8f5ff, 2.3);
     key.position.set(-3, 8, 8); key.castShadow = true;
-    key.shadow.mapSize.set(1024, 512);
+    key.shadow.mapSize.set(mobile ? 512 : 1024, 512);
     Object.assign(key.shadow.camera, { left:-9, right:9, top:5, bottom:-5, near:.1, far:30 });
     key.shadow.bias = -.0003; key.shadow.normalBias = .015; key.shadow.radius = 4;
     scene.add(key);
     const cyan = new THREE.PointLight(0x16d9e8, 25, 15, 2); cyan.position.set(0, -2.8, 4); scene.add(cyan);
     const rim = new THREE.PointLight(0x43dbea, 12, 12, 2); rim.position.set(5, 3, 2); scene.add(rim);
-    const radius = 13, spacing = .16;
-    const backing = new THREE.Mesh(keep(wallGeometry(radius, -.57, .57, 5.05, .24)), keep(new THREE.MeshStandardMaterial({ color:0x10242c, metalness:.65, roughness:.36 })));
+    const radius = mobile ? 5.5 : 13, spacing = mobile ? .38 : .16;
+    const halfArc = mobile ? .9 : .57, period = spacing * 12;
+    const backing = new THREE.Mesh(keep(wallGeometry(radius, -halfArc, halfArc, 5.05, .24)), keep(new THREE.MeshStandardMaterial({ color:0x10242c, metalness:.65, roughness:.36 })));
     backing.receiveShadow = true; world.add(backing);
     // Thin cyan reveals follow the physical top and bottom edges of the backing.
     for (const y of [-2.53, 2.53]) {
       const points = Array.from({ length:97 }, (_, i) => {
-        const a = -.57 + 1.14 * i / 96;
+        const a = -halfArc + halfArc * 2 * i / 96;
         return new THREE.Vector3(radius * Math.sin(a), y, radius * (1 - Math.cos(a)) + .025);
       });
       const curve = new THREE.CatmullRomCurve3(points);
@@ -145,14 +146,14 @@ export default function WorkWall({ active, onReady, onOpen, paused }) {
       const { width, height } = container.getBoundingClientRect();
       if (!width || !height) return;
       renderer.setSize(width, height); camera.aspect = width / Math.max(height, 1);
-      camera.position.set(0, .1, Math.max(11.8, 7.1 / (Math.tan(THREE.MathUtils.degToRad(16)) * camera.aspect)));
+      camera.position.set(0, .1, mobile ? 11.4 : Math.max(11.8, 7.1 / (Math.tan(THREE.MathUtils.degToRad(16)) * camera.aspect)));
       camera.lookAt(0, 0, .5); camera.updateProjectionMatrix(); render();
     }
     function render() {
       if (disposed) return;
       for (const card of cards) {
-        const a = THREE.MathUtils.euclideanModulo(card.baseAngle + (card.row ? phase : -phase) + .96, 1.92) - .96;
-        card.group.visible = Math.abs(a) < .72;
+        const a = THREE.MathUtils.euclideanModulo(card.baseAngle + (card.row ? phase : -phase) + period / 2, period) - period / 2;
+        card.group.visible = Math.abs(a) < (mobile ? 1.05 : .72);
         card.group.position.x = radius * Math.sin(a);
         card.group.position.z = radius * (1 - Math.cos(a)) + .13;
         card.group.rotation.y = -a;
@@ -164,7 +165,7 @@ export default function WorkWall({ active, onReady, onOpen, paused }) {
       if (lastTime && now - lastTime < 32) { frame = requestAnimationFrame(tick); return; }
       const elapsed = Math.min((now - (lastTime || now)) / 1000, .1); lastTime = now;
       const moving = loaded && !reduced.matches && !interactions.current.paused;
-      if (moving) phase = (phase + elapsed * .004) % 1.92;
+      if (moving) phase = (phase + elapsed * .004 * 13 / radius) % period;
       if (moving) render();
       frame = requestAnimationFrame(tick);
     }
@@ -198,7 +199,7 @@ export default function WorkWall({ active, onReady, onOpen, paused }) {
       key.shadow.dispose();
       resources.forEach(resource => resource.dispose()); renderer.dispose(); renderer.domElement.remove();
     };
-  }, [onReady]);
+  }, [onReady, mobile]);
 
   return <div ref={host} className="dm-work-webgl" />;
 }

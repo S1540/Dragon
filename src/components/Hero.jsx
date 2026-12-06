@@ -3,16 +3,15 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import Services from "./services/Services";
-import DragonMark from "./DragonMark";
 import Strengths from "./strengths/Strengths";
 import OurWork from "./work/OurWork";
 import PreviewModeSweep from "./PreviewModeSweep";
 const Earth = dynamic(() => import("./Earth"), { ssr: false });
 const navigationItems = [
-  { label: 'Home', href: '#' },
-  { label: 'About', href: '#' },
-  { label: 'Services', href: '#' },
-  { label: 'Blog', href: '#' },
+  { label: 'Home', href: '#top' },
+  { label: 'About', href: '#strengths' },
+  { label: 'Services', href: '/services' },
+  { label: 'Our work', href: '#work' },
 ];
 const services = [
   [
@@ -136,6 +135,16 @@ export default function Hero() {
   const [brief, setBrief] = useState("");
   const [saved, setSaved] = useState(false);
   const dialog = useRef(null);
+  useEffect(() => {
+    const openProject = () => {
+      if (window.location.hash !== '#project') return;
+      setDialogType('project');
+      if (!dialog.current.open) dialog.current.showModal();
+    };
+    openProject();
+    window.addEventListener('hashchange', openProject);
+    return () => window.removeEventListener('hashchange', openProject);
+  }, []);
   const cursor = useRef(null);
   const ripple = useRef(null);
   const interaction = useRef({ pulse: 0 });
@@ -165,7 +174,9 @@ export default function Hero() {
         { transform:`translate(calc(-50% + ${Math.cos(angle) * distance}px), calc(-50% + ${Math.sin(angle) * distance}px)) scale(.15)`, opacity:0 },
       ], { duration:580, easing:'cubic-bezier(.16,1,.3,1)', fill:'forwards' }).finished.catch(() => {});
     });
-    Promise.all(animations).then(() => { burst.remove(); bursts.delete(burst); });
+    const cleanup = () => { burst.remove(); bursts.delete(burst); };
+    const cleanupTimer = setTimeout(cleanup, 700);
+    Promise.all(animations).then(() => { clearTimeout(cleanupTimer); cleanup(); });
   }
   function moveCursor(event) {
     if (event.pointerType !== "mouse" || !cursor.current) return;
@@ -243,17 +254,7 @@ export default function Hero() {
           className="brand brand-artwork"
           aria-label="Dragon Media home"
         >
-          <DragonMark />
-          <span className="brand-wordmark">
-            <Image
-              src="/textures/dragonlogo.png"
-              alt="Dragon Media"
-              width={160}
-              height={150}
-              sizes="160px"
-              priority
-            />
-          </span>
+          <Image className="dm-brand-logo" src="/dm-brand-logo.png" alt="" width={60} height={48} sizes="60px" priority />
         </a>
         <nav aria-label="Main navigation" className="navigation">
           {navigationItems.map(item => <a key={item.label} href={item.href}>{item.label}</a>)}
@@ -335,16 +336,15 @@ export default function Hero() {
           <div id="hero-content" className="hero-copy">
             <p className="eyebrow">DRAGON MEDIA · DIGITAL TECHNOLOGY STUDIO</p>
             <h1>
-              <span>We Build, Grow & Scale Your Business in</span>
+              <span>Website Development &amp; Digital Marketing</span>
               <span>
-                the Digital <em>World.</em>
+                Built for Your <em>Business.</em>
               </span>
             </h1>
             <p className="hero-description">
-              From website and mobile app development to branding, SEO and
-              performance marketing, Dragon Media brings everything your
-              business needs to build a powerful digital presence and generate
-              growth.
+              Website development, mobile apps, branding and SEO for startups
+              and growing businesses. Dragon Media combines thoughtful design
+              with performance marketing and clear, project-based pricing.
             </p>
             <div className="hero-actions">
               <button

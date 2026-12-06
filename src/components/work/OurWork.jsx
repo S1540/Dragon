@@ -59,10 +59,17 @@ export default function OurWork() {
   const buttons = useRef([]);
   const section = useRef(null);
   const [enableWall, setEnableWall] = useState(false);
+  const [mobileWall, setMobileWall] = useState(false);
   useEffect(() => {
     const desktop = window.matchMedia('(min-width: 601px)');
     let near = false;
-    const sync = () => { if (!desktop.matches) setWallReady(false); setEnableWall(previous => desktop.matches && (previous || near)); };
+    let lastMobile = !desktop.matches;
+    const sync = () => {
+      const mobile = !desktop.matches;
+      if (lastMobile !== mobile) setWallReady(false);
+      lastMobile = mobile; setMobileWall(mobile);
+      setEnableWall(previous => previous || near);
+    };
     const observer = new IntersectionObserver(([entry]) => { near = entry.isIntersecting; sync(); }, { rootMargin:'400px' });
     observer.observe(section.current); desktop.addEventListener('change', sync);
     return () => { observer.disconnect(); desktop.removeEventListener('change', sync); };
@@ -86,7 +93,14 @@ export default function OurWork() {
     return () => { document.body.style.overflow = previous; };
   }, [opened]);
 
-  function select(index) { setActive(index); }
+  function select(index) {
+    setActive(index);
+    const button = buttons.current[index], list = button?.parentElement;
+    if (list && list.scrollWidth > list.clientWidth) {
+      list.scrollTo({ left:button.offsetLeft - (list.clientWidth - button.offsetWidth) / 2,
+        behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    }
+  }
   function navigate(event, index) {
     const next =
       event.key === "ArrowRight"
@@ -101,7 +115,7 @@ export default function OurWork() {
     if (next === null) return;
     event.preventDefault();
     select(next);
-    buttons.current[next]?.focus();
+    buttons.current[next]?.focus({ preventScroll:true });
   }
 
   return (
@@ -136,7 +150,7 @@ export default function OurWork() {
           ))}
         </div>
         <div className="dm-work-gallery" data-solid={wallReady} id={`work-panel-${active}`} role="tabpanel" aria-labelledby={`work-tab-${active}`} data-paused={Boolean(opened) || motionPaused}>
-          {enableWall && <WorkWall active={active} onReady={setWallReady} onOpen={openImage} paused={Boolean(opened) || motionPaused} />}
+          {enableWall && <WorkWall key={mobileWall ? 'mobile' : 'desktop'} mobile={mobileWall} active={active} onReady={setWallReady} onOpen={openImage} paused={Boolean(opened) || motionPaused} />}
           <div className="dm-work-marquee" aria-label={`${tabs[active]} artwork`}>
             {[0, 1].map(row => <div className="dm-work-marquee-viewport" key={row}><div className="dm-work-marquee-row" style={{ '--direction': row ? 'reverse' : 'normal' }}>
               {[0, 1].map(copy => <div className="dm-work-marquee-set" key={copy} aria-hidden={copy === 1}>
@@ -149,7 +163,9 @@ export default function OurWork() {
           </svg>
         </div>
         <p className="dm-work-caption">A glimpse of the creative, campaign, and brand work<br className="dm-work-break" /> we craft for growing businesses.</p>
-        <div className="dm-work-endmark" aria-hidden="true"><span /><span /><span /></div>
+        <div className="dm-work-endmark" role="group" aria-label="Work category shortcuts">
+          {tabs.map((label, index) => <button key={label} type="button" aria-label={`Show ${label}`} aria-current={active === index ? 'true' : undefined} aria-controls={`work-panel-${index}`} onClick={() => select(index)} />)}
+        </div>
       </div>
       <dialog ref={preview} className="dm-work-lightbox" aria-label="Original artwork preview" onClose={() => setOpened(null)} onClick={event => { if (event.target === event.currentTarget) preview.current.close(); }}>
         <button type="button" className="dm-work-lightbox-close" aria-label="Close image preview" onClick={() => preview.current.close()}>×</button>
