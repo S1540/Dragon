@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ServiceFAQ from './ServiceFAQ';
 import { notFound } from "next/navigation";
 import { services, pricingNote } from "@/components/services/data";
 import PricingNote from "@/components/services/PricingNote";
@@ -7,12 +8,7 @@ import { serviceDetails } from "@/lib/service-details";
 import { organization, serviceSchema } from "@/lib/structured-data";
 import { site, absoluteUrl, pageMetadata } from "@/lib/site";
 
-export function generateStaticParams() {
-  return services.map((service) => ({ slug: service.pageSlug }));
-}
-
-export async function generateMetadata({ params }) {
-  const { slug } = await params;
+export function serviceMetadata(slug) {
   const service = services.find((item) => item.pageSlug === slug);
   if (!service) notFound();
   return pageMetadata(
@@ -22,8 +18,7 @@ export async function generateMetadata({ params }) {
   );
 }
 
-export default async function ServicePage({ params }) {
-  const { slug } = await params;
+export default function ServiceDetailPage({ slug }) {
   const service = services.find((item) => item.pageSlug === slug);
   if (!service) notFound();
   const details = serviceDetails[service.slug];
@@ -144,20 +139,10 @@ export default async function ServicePage({ params }) {
         aria-labelledby="faq-heading"
       >
         <h2 id="faq-heading">Questions before you start</h2>
-        <details open>
-          <summary>
-            How much do {service.label.toLowerCase()} services cost?
-          </summary>
-          <p>
-            The indicative starting estimate is {service.price}. {pricingNote}
-          </p>
-        </details>
-        {details.faqs.map(([question, answer]) => (
-          <details key={question}>
-            <summary>{question}</summary>
-            <p>{answer}</p>
-          </details>
-        ))}
+        <ServiceFAQ items={[
+          [`How much do ${service.label.toLowerCase()} services cost?`, `The indicative starting estimate is ${service.price}. ${pricingNote}`],
+          ...details.faqs,
+        ]} />
       </section>
       <section className="service-page-cta" aria-labelledby="discuss-heading">
         <h2 id="discuss-heading">Tell us what your business needs.</h2>

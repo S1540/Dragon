@@ -1,16 +1,12 @@
 import Link from 'next/link';
-import Image from 'next/image';
+import ServiceHeader from '@/components/services/ServiceHeader';
 import { services } from '@/components/services/data';
 import './services-pages.css';
 
 export default function ServicesLayout({ children }) {
   return <div className="service-site">
     <a className="skip-link" href="#service-content">Skip to content</a>
-    <header className="service-site-header">
-      <Link href="/" aria-label="Dragon Media home"><Image src="/dm-brand-logo.png" alt="" width={60} height={48} priority /></Link>
-      <nav aria-label="Main navigation"><Link href="/">Home</Link><Link href="/services">Services</Link><Link href="/#work">Our work</Link></nav>
-      <Link className="service-button" href="/#project">Let’s talk <span aria-hidden="true">↗</span></Link>
-    </header>
+    <ServiceHeader />
     {children}
     <footer className="service-site-footer">
       <Link href="/" className="service-footer-brand">Dragon Media</Link>
