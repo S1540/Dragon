@@ -391,3 +391,50 @@
  .service-faq-answer p { padding:0 18px 20px; font-size:14px; }
 }
 @media(prefers-reduced-motion:reduce) { .service-catalog-card,.service-faq-item,.service-faq-answer,.service-faq-item[data-open=true] .service-faq-answer,.service-faq-icon::before,.service-faq-icon::after,.service-menu-icon i,.service-mobile-menu,.service-mobile-menu[data-open=true] { transition:none; } }
+
+/* Service guidance: clear hierarchy, quiet surfaces, deliberate spacing. */
+.service-page-jumps { display:flex; gap:12px 26px; flex-wrap:wrap; padding:20px 0; margin:0 0 64px; border-block:1px solid #b2d9e226; font-size:12px; color:#94dde4; }
+.service-guide-section { margin:0 0 76px; }
+.service-section-heading { max-width:730px; margin-bottom:30px; }
+.service-section-heading h2 { font-size:clamp(27px,3.2vw,40px); font-weight:450; letter-spacing:-1px; line-height:1.2; margin:16px 0; }
+.service-section-heading > p:last-child { color:#9db4c3; font-size:15px; line-height:1.8; }
+.service-breakdown-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.service-breakdown-card { position:relative; padding:28px; border:1px solid #b2d9e224; border-radius:8px; background:linear-gradient(135deg,#10243099,#09131b); transition:border-color .25s,background .25s; }
+.service-breakdown-card:hover { border-color:#16d9e86b; background:#10232d; }
+.service-card-number { display:inline-block; color:#60cbd4; font-size:11px; letter-spacing:1px; margin-bottom:26px; }
+.service-breakdown-card h3 { margin:0 0 12px; font-size:20px; letter-spacing:-.4px; font-weight:500; line-height:1.4; }
+.service-breakdown-card p { color:#9eb6c6; font-size:14px; line-height:1.9; margin:0 0 24px; }
+.service-breakdown-card a { display:inline-flex; align-items:center; gap:22px; color:#a5edf1; font-size:12px; min-height:44px; }
+.service-platform-note { padding:20px 0; color:#91aabb; font-size:12px; line-height:1.9; }
+.service-platform-note a { display:inline-block; margin:8px 18px 0 0; color:#8fdde2; text-decoration:underline; text-underline-offset:4px; }
+.service-process { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); list-style:none; padding:0; margin:32px 0; border-top:1px solid #42616d; }
+.service-process li { padding:25px 22px 10px 0; }
+.service-process li > span { color:#64dfe5; font-size:11px; }
+.service-process h3 { font-size:17px; font-weight:500; margin:20px 0 12px; }
+.service-process p { font-size:13px; line-height:1.9; color:#9db4c3; }
+.service-handover-grid { display:grid; grid-template-columns:1fr 1fr; border:1px solid #b2d9e224; border-radius:8px; overflow:hidden; }
+.service-handover-grid > div { padding:28px; background:#0c1b25; }
+.service-handover-grid > div + div { border-left:1px solid #b2d9e224; background:#0a161f; }
+.service-handover-grid h3 { margin:0 0 18px; font-size:17px; font-weight:500; }
+.service-handover-grid ul { padding-left:18px; margin:0; }
+.service-handover-grid li { padding:6px 0 6px 4px; font-size:14px; line-height:1.8; color:#a9becb; }
+.service-handover-grid li::marker { color:#16d9e8; }
+.service-success { padding:25px 0 0; }
+.service-success p { max-width:850px; color:#a9becb; font-size:15px; line-height:1.9; }
+.service-related-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+.service-related-grid a { display:flex; align-items:center; justify-content:space-between; padding:24px; min-height:88px; border:1px solid #b2d9e22b; border-radius:6px; font-size:15px; transition:border-color .2s; }
+.service-related-grid a:hover { border-color:#16d9e8; }
+.service-related-grid a > span:last-child { color:#16d9e8; }
+.service-page-intro { padding-top:20px; }
+.service-page-cta { background:radial-gradient(ellipse at right top,#12616d44,transparent 70%),#0c1e29; border-radius:10px; }
+@media(max-width:760px) {
+ .service-page-jumps { margin-bottom:42px; gap:8px 20px; }
+ .service-page-jumps a { padding:9px 0; }
+ .service-guide-section { margin-bottom:48px; }
+ .service-breakdown-grid,.service-handover-grid,.service-related-grid { grid-template-columns:1fr; }
+ .service-breakdown-card { padding:24px; }
+ .service-process { grid-template-columns:1fr 1fr; gap:10px; }
+ .service-handover-grid > div + div { border-left:0; border-top:1px solid #b2d9e224; }
+ .service-related-grid a { min-height:72px; }
+}
+@media(max-width:380px) { .service-process { grid-template-columns:1fr; } }

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ServiceScope, ServiceDelivery, RelatedServices } from './ServiceGuide';
 import ServiceFAQ from './ServiceFAQ';
 import { notFound } from "next/navigation";
 import { services, pricingNote } from "@/components/services/data";
@@ -86,11 +87,13 @@ export default function ServiceDetailPage({ slug }) {
             <small>Indicative estimate in INR</small>
           </p>
           <Link className="service-button" href="/#project">
-            Discuss your requirements <span aria-hidden="true">↗</span>
+            Discuss your requirements
           </Link>
         </div>
         <PricingNote id="service-pricing-note" />
       </section>
+      <nav className="service-page-jumps" aria-label="On this page"><a href="#specialisms">Explore the scope &#8600;</a><a href="#delivery">Process &amp; deliverables &#8600;</a><a href="#cost-heading">Budget &#8600;</a><a href="#faq-heading">Common questions &#8600;</a></nav>
+      <ServiceScope service={service} />
       <div className="service-detail-grid">
         <section
           className="service-detail-section"
@@ -118,6 +121,7 @@ export default function ServiceDetailPage({ slug }) {
           <p>{details.approach}</p>
         </section>
       </div>
+      <ServiceDelivery service={service} />
       <section
         className="service-detail-section"
         aria-labelledby="cost-heading"
@@ -142,8 +146,13 @@ export default function ServiceDetailPage({ slug }) {
         <ServiceFAQ items={[
           [`How much do ${service.label.toLowerCase()} services cost?`, `The indicative starting estimate is ${service.price}. ${pricingNote}`],
           ...details.faqs,
+          ['How long will the work take?', 'The schedule depends on the agreed scope, access, content readiness and review rounds. We confirm milestones in the proposal. Share any launch deadline early so we can assess a smaller first phase if needed.'],
+          ['What happens if I need changes?', 'Your proposal should state the included review rounds and how feedback is collected. New features, extra assets or a change of direction are estimated and approved before additional work begins.'],
+          ['Who owns the accounts, files and final work?', 'Agree ownership, source files and handover access in writing. Business accounts should be set up under your business where possible; third-party assets and software remain subject to their own licences.'],
+          ['What support is available after delivery?', 'Confirm the handover, any defect-resolution period, ongoing updates and response expectations in your proposal. Maintenance, campaign management and new work are scoped separately unless explicitly included.'],
         ]} />
       </section>
+      <RelatedServices service={service} />
       <section className="service-page-cta" aria-labelledby="discuss-heading">
         <h2 id="discuss-heading">Tell us what your business needs.</h2>
         <p>
@@ -151,7 +160,7 @@ export default function ServiceDetailPage({ slug }) {
           scope and price that reflect your requirements.
         </p>
         <Link className="service-button" href="/#project">
-          Start a project brief <span aria-hidden="true">↗</span>
+          Start a project brief
         </Link>
       </section>
     </main>

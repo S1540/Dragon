@@ -5,6 +5,15 @@ export const site = {
   description: 'Affordable websites from ₹15,000, online stores, mobile apps, SEO and digital marketing for small businesses. Flexible pricing based on your requirements.',
 };
 
+// Populate only with the business's confirmed public contact details.
+export const publicContact = {
+  email: '',
+  phone: '',
+  location: '',
+  mapUrl: '',
+  socials: [],
+};
+
 export function absoluteUrl(path = '/') {
   return new URL(path, site.url).toString();
 }

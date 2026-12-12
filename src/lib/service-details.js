@@ -37,8 +37,8 @@ export const serviceDetails = {
     ],
   },
   marketing: {
-    title: 'Digital Marketing Services for Small Businesses',
-    summary: 'Google Ads, Meta Ads and social media campaign management planned around your audience, goals and advertising budget.',
+    title: 'Performance Marketing & Social Media for Your Business',
+    summary: 'Paid campaigns, social content and measurement built around your customer journey. Compare Meta, Google, marketplace and eligible emerging ad channels, then choose a focused starting plan.',
     audience: 'Small businesses looking for enquiries, online stores reaching potential customers, and teams that need help managing paid campaigns.',
     approach: 'Define the intended conversion, target audience and landing experience before planning campaigns. Discuss creative assets, tracking and reporting requirements so results can be assessed against an agreed business goal.',
     factors: ['Number of advertising platforms and campaigns', 'Creative production and landing page requirements', 'Tracking, reporting and campaign management scope', 'Campaign duration and the advertising budget you choose'],
@@ -61,8 +61,8 @@ export const serviceDetails = {
     ],
   },
   creative: {
-    title: 'Creative Design & Business Automation Services',
-    summary: 'Brand identity, graphic design, UI/UX and workflow automation for businesses that need clearer communication and more connected operations.',
+    title: 'Creatives, Videos & Business Automation',
+    summary: 'Brand identity, campaign graphics, reels, video editing and UI/UX that make your message clear. For operational needs, explore workflow automation as a separately scoped service.',
     audience: 'Small businesses developing a visual identity, teams improving a digital interface, and organisations reducing repetitive work between tools.',
     approach: 'Begin with the customer experience or operational problem you want to improve. Define the design deliverables or workflow steps, then agree the assets, integrations and review requirements that fit the project.',
     factors: ['Number and type of design deliverables', 'Brand identity and UI/UX research scope', 'Number of tools and complexity of API integrations', 'Workflow rules, testing and ongoing support needs'],

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -79,7 +79,7 @@ export default function Services({ onExplore }) {
                 className={s.chapter}
                 hidden={!expanded && index >= 2}
               >
-                <div className={s.copy}>
+                <div className={s.copy} data-reveal="left">
                   <div className={s.number}>
                     <strong>{String(index + 1).padStart(2, "0")}</strong>
                     <span>/ 06</span>
@@ -106,17 +106,17 @@ export default function Services({ onExplore }) {
                       className={s.explore}
                       onClick={() => onExplore(service)}
                     >
-                      Connect Team <span aria-hidden="true">↗</span>
+                      Connect Team
                     </button>
                   </div>
                   <p className="dm-service-priceNote" id={`pricing-note-${service.slug}`}>
                     <strong>{pricingHeading}</strong> {pricingNote}
                   </p>
                   <Link className="dm-service-detailLink" href={`/services/${service.pageSlug}`}>
-                    Explore {service.label} services <span aria-hidden="true">↗</span>
+                    Explore {service.label} services
                   </Link>
                 </div>
-                <div className={s.visual}>
+                <div className={s.visual} data-reveal="right">
                   {(index < 2 || expanded) && <BrowserPreview service={service} enabled={playing} />}
                 </div>
               </article>
