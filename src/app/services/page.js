@@ -4,7 +4,7 @@ import PricingNote from '@/components/services/PricingNote';
 import StructuredData from '@/components/StructuredData';
 import { pageMetadata } from '@/lib/site';
 import { catalogSchema } from '@/lib/structured-data';
-import { serviceGroups } from '@/lib/service-navigation';
+import { serviceGroups, serviceMenuGroups } from '@/lib/service-navigation';
 
 export const metadata = pageMetadata(
   'Affordable Digital Services for Small Businesses | Dragon Media',
@@ -36,5 +36,6 @@ export default function ServiceIndex() {
         <Link className="service-text-link" href={`/services/${service.pageSlug}`}>Explore {service.label} <span aria-hidden="true">↗</span></Link>
       </article>)}
     </div>
+    <section className="service-guide-section" aria-labelledby="specialist-directory-title"><div className="service-section-heading"><p className="service-eyebrow">ONE SERVICE AT A TIME</p><h2 id="specialist-directory-title">Explore every specialism.</h2><p>Start with a complete service or choose the specific layer your team needs.</p></div><div className="service-directory">{serviceMenuGroups.map(group => <nav key={group.title} aria-label={`${group.title} specialists`} className="service-directory-group"><h3><Link href={group.href}>{group.title} ↗</Link></h3><ul>{group.items.map(item => <li key={item.id}><Link href={item.href}>{item.title}<span aria-hidden="true">↗</span></Link></li>)}</ul></nav>)}</div></section>
   </main>;
 }

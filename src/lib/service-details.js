@@ -1,12 +1,15 @@
 // These describe available scope, not a promise that every capability is included in the starting estimate.
 export const serviceDetails = {
   web: {
-    title: 'Affordable Website Development for Small Businesses',
-    summary: 'Business websites, landing pages and custom web applications, planned around your audience, essential features and budget.',
+    title: 'Website Development. Every layer, connected.',
+    summary: 'Complete website development for businesses in Delhi NCR: responsive frontend, backend logic, databases, authentication, APIs and purposeful motion. From a business website to a connected web product, plan the whole journey in one place.',
     audience: 'Small businesses establishing an online presence, startups validating an idea, and teams replacing a website that no longer meets their needs.',
-    approach: 'Start with the pages and actions your customers need: understanding your services, finding information and making an enquiry. Agree the content, design and functional scope before choosing a straightforward business website or a more involved web application.',
+    approach: 'Start with your audience and the tasks the website must support. Map the interface, content, user roles, data, integrations and deployment together. Agree a first release, then build and test each connected layer with mobile usability, accessibility and maintainability in mind.',
     factors: ['Number of pages and amount of content', 'Custom design versus an existing visual direction', 'Forms, dashboards, logins and external integrations', 'Content writing, migration and ongoing support requirements'],
     faqs: [
+      ['Does complete website development include frontend, backend and a database?', 'It can. We plan the whole architecture and include the layers your project actually needs. A simple business site may not need custom accounts or a database; a portal or web app may need all of them. Your proposal lists the included scope.'],
+      ['Can the website include animations and 3D?', 'Yes. We can plan scroll animation, transitions and selected interactive 3D scenes, with reduced-motion support and lighter alternatives for mobile devices. The amount of motion depends on the purpose and performance budget.'],
+      ['Can I request only frontend, backend, APIs or authentication?', 'Yes. Each specialist service has its own page and can be scoped independently, or combined into a complete website project.'],
       ['What is the difference between a business website and a web app?', 'A business website primarily explains your services and helps visitors contact you. A web app adds interactive workflows such as user accounts, dashboards or custom tools. Those features affect scope and the final estimate.'],
       ['Can I start with a smaller website and add features later?', 'Yes. Share the features needed for launch and the features you may need later. We can discuss a smaller initial scope and quote later additions separately.'],
       ['Are domain, hosting and maintenance included?', 'The starting estimate is not a universal package. Domain, hosting, content and maintenance requirements should be discussed and itemised in your proposal before you approve the work.'],

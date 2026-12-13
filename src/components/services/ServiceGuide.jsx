@@ -1,12 +1,13 @@
 import Link from 'next/link';
 import { serviceBreakdown, serviceGuides } from '@/lib/service-navigation';
 import { services } from './data';
+import ServiceJourney from './detail/ServiceJourney';
 
 export function ServiceScope({ service }) {
  const items = serviceBreakdown(service.slug, service.pageSlug);
  return <section className="service-guide-section" id="specialisms" aria-labelledby="specialisms-title">
   <div className="service-section-heading"><p className="service-eyebrow">01 / FIND YOUR FIT</p><h2 id="specialisms-title">Choose the help you actually need.</h2><p>Start with one focused requirement or combine a few. We agree the deliverables before work begins.</p></div>
-  <div className="service-breakdown-grid">{items.map((item, index) => <article id={item.id} key={item.id} className="service-breakdown-card"><span className="service-card-number">{String(index + 1).padStart(2, '0')}</span><h3>{item.title}</h3><p>{item.description}</p><Link href="/#project">Discuss this scope </Link></article>)}</div>
+  <ServiceJourney items={items} />
   {service.slug === 'marketing' && <p className="service-platform-note">Ad account access, geography and platform approvals are checked before a campaign is scoped. Media spend is separate from management. <a href="https://ads.openai.com/">ChatGPT Ads availability</a> <a href="https://brands.blinkit.com/">Blinkit Brand Central</a> <a href="https://advertising.flipkart.com/">Flipkart Ads</a></p>}
  </section>;
 }

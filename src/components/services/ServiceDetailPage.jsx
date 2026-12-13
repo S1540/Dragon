@@ -1,5 +1,9 @@
 import Link from "next/link";
-import { ServiceScope, ServiceDelivery, RelatedServices } from './ServiceGuide';
+import { ServiceScope, ServiceDelivery } from './ServiceGuide';
+import ServiceScene from './detail/ServiceScene';
+import ServiceRegions from './detail/ServiceRegions';
+import ServiceRecommendations from './detail/ServiceRecommendations';
+import WebsiteTypes from './detail/WebsiteTypes';
 import ServiceFAQ from './ServiceFAQ';
 import { notFound } from "next/navigation";
 import { services, pricingNote } from "@/components/services/data";
@@ -14,7 +18,7 @@ export function serviceMetadata(slug) {
   if (!service) notFound();
   return pageMetadata(
     `${service.title} from ${service.price} | Dragon Media`,
-    `${serviceDetails[service.slug].summary} Starting estimate ${service.price}; final pricing is negotiable based on your requirements.`,
+    `${service.label} for businesses in Delhi, Noida & Gurugram. ${service.capabilities.slice(0,3).join(', ')}. Explore scope, starting estimates and project options with Dragon Media.`,
     `/services/${slug}`,
   );
 }
@@ -74,7 +78,7 @@ export default function ServiceDetailPage({ slug }) {
         <span aria-hidden="true">/</span>
         <span aria-current="page">{service.label}</span>
       </nav>
-      <section className="service-page-intro" aria-labelledby="service-title">
+      <div className="service-experience-hero"><section className="service-page-intro" aria-labelledby="service-title">
         <p className="service-eyebrow">
           DRAGON MEDIA / {service.label.toUpperCase()}
         </p>
@@ -92,8 +96,10 @@ export default function ServiceDetailPage({ slug }) {
         </div>
         <PricingNote id="service-pricing-note" />
       </section>
+      <ServiceScene title={service.label} tools={service.capabilities} variant={service.slug} /></div>
       <nav className="service-page-jumps" aria-label="On this page"><a href="#specialisms">Explore the scope &#8600;</a><a href="#delivery">Process &amp; deliverables &#8600;</a><a href="#cost-heading">Budget &#8600;</a><a href="#faq-heading">Common questions &#8600;</a></nav>
       <ServiceScope service={service} />
+      {service.slug === 'web' && <WebsiteTypes />}
       <div className="service-detail-grid">
         <section
           className="service-detail-section"
@@ -138,6 +144,7 @@ export default function ServiceDetailPage({ slug }) {
           ))}
         </ul>
       </section>
+      <ServiceRegions title={service.label} />
       <section
         className="service-detail-section service-faq"
         aria-labelledby="faq-heading"
@@ -152,7 +159,7 @@ export default function ServiceDetailPage({ slug }) {
           ['What support is available after delivery?', 'Confirm the handover, any defect-resolution period, ongoing updates and response expectations in your proposal. Maintenance, campaign management and new work are scoped separately unless explicitly included.'],
         ]} />
       </section>
-      <RelatedServices service={service} />
+      <ServiceRecommendations category={service.slug} />
       <section className="service-page-cta" aria-labelledby="discuss-heading">
         <h2 id="discuss-heading">Tell us what your business needs.</h2>
         <p>

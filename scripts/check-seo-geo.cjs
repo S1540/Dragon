@@ -45,7 +45,8 @@ async function get(path) {
   }
   const { text: sitemap } = await get('/sitemap.xml');
   const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]);
-  assert.equal(new Set(urls).size, 8, 'all eight canonical pages in sitemap');
+  assert.equal(new Set(urls).size, urls.length, 'canonical sitemap URLs are unique');
+  assert(urls.length >= 48, 'overview and specialist pages are in the sitemap');
   for (const [slug] of pages) assert(urls.includes(`${canonical}/services/${slug}`));
   assert(urls.every(url => url.startsWith(`${canonical}/`)));
   const { text: robots } = await get('/robots.txt');
@@ -56,11 +57,12 @@ async function get(path) {
     assert(response.headers.get('content-type').includes('text/plain'));
     assert(text.includes('Pricing is negotiable'));
     for (const [slug, price] of pages) { assert(text.includes(`${canonical}/services/${slug}`)); assert(text.includes(`₹${price}`)); }
-    assert(!/Delhi|NCR|₹40,000|₹45,000|₹70,000/.test(text), `${path}: no old prices or location claims`);
+    assert(!/₹40,000|₹45,000|₹70,000/.test(text), `${path}: no old prices`);
+    for (const url of urls.filter(url => url.includes('/services/'))) assert(text.includes(url), `${path}: complete service route coverage`);
   }
   const image = await fetch(`${origin}/opengraph-image`);
   assert.equal(image.status, 200); assert(image.headers.get('content-type').includes('image/png'));
   const missing = await fetch(`${origin}/services/not-a-real-service`);
   assert.equal(missing.status, 404, 'unknown services return 404');
-  console.log('PASS: 8 pages, unique H1/title/canonical, current prices, prominent pricing terms, valid JSON-LD, sitemap, search crawler rules, both AI text routes, social image and 404.');
+  console.log('PASS: overview metadata, current prices, JSON-LD, complete sitemap and AI text coverage, crawler rules, social image and 404.');
 })().catch(error => { console.error(error); process.exitCode = 1; });

@@ -1,31 +1,38 @@
 ﻿# Dragon Media
 
-A single cinematic hero in Next.js App Router, JavaScript/JSX and Tailwind CSS, with custom CSS for composition and a dynamically loaded Three.js Earth.
+Next.js App Router website with a cinematic homepage, service catalog, dedicated specialist pages and a shared responsive footer.
 
 ## Run
 
 - `npm install`
 - `npm run dev`
-- `npm run build` for a production build
-- `npm start` to serve that build
+- `npm run build`
+- `npm start`
 
-The page contains only a floating glass header and a viewport-fitted cinematic horizon hero. A fine-pointer cursor follower and a non-interactive-area click ripple accompany a brief Earth-light pulse. These effects respect reduced motion. The service CTA opens an accessible native dialog. Start a Project opens a local brief editor and downloads the result; it does not submit inquiries to a backend.
+## Service pages
 
-## Rendering
+Six complete service overviews and 40 specialist pages use a shared design with scoped content, layered motion illustrations, six service-area cards, FAQs and related service suggestions. Menus and cards open direct routes.
 
-`src/components/Earth.jsx` owns the WebGL lifecycle. It uses a textured sphere, custom lighting shader, atmosphere, land-masked luminous points, drifting stars and soft bokeh particles. Geometry and pixel ratio are reduced on mobile. Rendering is skipped offscreen and in hidden tabs. Reduced motion, pause and low-power devices receive a static 3D view. A local rendered poster handles unavailable or lost WebGL contexts. Textures, geometry, materials, observers and renderer are disposed on unmount.
+See [the service editing guide](src/lib/services/README.md) for content files, ordering and adding a service. Metadata, sitemap, structured data, `llms.txt` and `llms-full.txt` share the service catalog. Run `node scripts/sync-service-routes.mjs` after adding a public route.
 
-The desktop surface is 2048 pixels wide; the mobile surface and water map are 1024. The mobile maps total approximately 95 KB. No post-processing pipeline or animation framework is required.
+The homepage and service routes share `src/components/SiteFooter.jsx`. The project CTA opens the homepage brief editor, which downloads a brief locally; it does not submit enquiries to a backend.
 
 ## Validation
 
-`node scripts/check-hero.cjs` runs the local Chrome browser checks at desktop, tablet and mobile sizes, checks rotation/pause/reduced motion, opens both CTA dialogs and verifies a brief download. It assumes the development server is running on localhost:3000 and Chrome is installed at the Windows path in the script. Screenshots and results are written to `artifacts/`.
+- `npm run lint`
+- `npm run build`
+- `node scripts/check-service-routes.cjs`: all service routes, metadata, schemas, sitemap and LLM coverage; representative responsive layouts, menu order, sliders, FAQs and motion. Set `CHECK_URL` to a running site; default is `http://localhost:3100`.
+- `node scripts/check-seo-geo.cjs http://localhost:3100`: overview pricing, search crawler rules and social image.
+- `node scripts/check-footer-motion.cjs`: homepage footer and reveal checks; reads `CHECK_URL` with default `http://localhost:3000`.
 
-## Assets
+Browser checks use installed Chrome and write screenshots to `artifacts/`.
 
-Earth source maps come from the Three.js example planet textures:
+## Rendering
+
+The homepage uses Three.js for the Earth and water effects. Service illustrations use lightweight CSS perspective layers. Animations respect reduced motion, and service scenes pause offscreen or in hidden tabs. Related suggestions use manual, keyboard-accessible horizontal scrolling.
+
+## Earth assets
+
+Optimised local derivatives originate from the Three.js planet textures:
 - https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg
 - https://threejs.org/examples/textures/planets/earth_specular_2048.jpg
-
-Optimized WebP derivatives are served locally from `public/textures`. `reference-hero.png` is the user-provided visual reference. The hero intentionally does not include its monitor enclosure.
-
