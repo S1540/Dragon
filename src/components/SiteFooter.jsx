@@ -1,7 +1,7 @@
 "use client";
 import Link from 'next/link';
 import Image from 'next/image';
-import { useRouter } from 'next/navigation';
+import { openEnquiry } from '@/lib/enquiry';
 import FooterWater from './FooterWater';
 import { services } from './services/data';
 import { publicContact } from '@/lib/site';
@@ -22,8 +22,8 @@ const localServices = ['Delhi', 'Noida', 'Gurugram'].map(city => ({
 }));
 
 export default function SiteFooter({ onProject }) {
-  const router = useRouter();
-  const openProject = onProject || (() => router.push('/#project'));
+
+  const openProject = onProject || (() => openEnquiry());
   return (
     <footer className="liquid-footer" aria-label="Dragon Media">
       <div className="liquid-footer-content">

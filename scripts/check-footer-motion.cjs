@@ -1,4 +1,4 @@
-﻿const { chromium } = require('@playwright/test');
+const { chromium } = require('@playwright/test');
 const assert = require('node:assert/strict');
 const base = process.env.CHECK_URL || 'http://localhost:3000';
 (async () => {
@@ -35,8 +35,8 @@ const base = process.env.CHECK_URL || 'http://localhost:3000';
    console.log('Footer layout, regional links and overflow OK:',width);
   }
   await page.getByRole('button',{name:'Discuss your requirements',exact:true}).click();
-  await page.locator('dialog[open] #project-brief').waitFor();
-  await page.getByRole('button',{name:'Close dialog',exact:true}).click();
+  await page.locator('.enquiry-dialog[open] [name=name]').waitFor();
+  await page.getByRole('button',{name:'Close enquiry form',exact:true}).click();
   await page.setViewportSize({width:1440,height:900});
   await page.emulateMedia({reducedMotion:'no-preference'});
   await page.goto(base,{waitUntil:'domcontentloaded'});
@@ -64,4 +64,3 @@ const base = process.env.CHECK_URL || 'http://localhost:3000';
   console.log('Project dialog, ad links, reveal motion, reduced motion and dynamic content OK');
  } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exit(1); });
-

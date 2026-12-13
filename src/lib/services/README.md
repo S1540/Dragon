@@ -1,4 +1,4 @@
-﻿# Service pages
+# Service pages
 
 Every service uses a real `/services/...` URL. Menu links do not jump to a card on another page.
 
@@ -19,7 +19,7 @@ Every service uses a real `/services/...` URL. Menu links do not jump to a card 
 
 Every service has an explicit `src/app/services/<slug>/page.js` folder. These small generated pages select content from the shared catalog. This keeps unknown routes as real HTTP 404s with Next.js Cache Components enabled. The six existing overview routes stay at their established URLs.
 
-`src/components/services/detail/SpecialistPage.jsx` renders the shared page structure. `ServiceScene`, `ServiceRegions`, and `ServiceRecommendations` are also used by the complete overview pages. `RelatedCarousel` supplies manual, accessible sliding suggestions. `ServiceExperience.css` styles these components.
+`src/components/services/detail/SpecialistPage.jsx` renders the shared page structure. `ServiceScene` (curated local logos from `visuals.js`), `ServiceRegions`, and `ServiceRecommendations` are also used by the complete overview pages. `RelatedCarousel` supplies manual, accessible sliding suggestions. `ServiceExperience.css` styles these components.
 
 `src/components/SiteFooter.jsx` is shared by the homepage and the services layout. Home navigation links use `/#...` so they work from every route.
 
@@ -33,3 +33,5 @@ Every service has an explicit `src/app/services/<slug>/page.js` folder. These sm
 
 City references describe service audiences, not physical offices. Do not add addresses, reviews or outcome guarantees without confirmed business information. Specialist prices are quoted by scope; they do not inherit an overview's starting estimate.
 
+
+ServiceScopeList renders the open scope rows. ServiceJourney is reserved for delivery stages. ServiceQuickActions provides a movable section-navigation control. The enquiry form and confirmation live in src/components/enquiry; see integrations/google-sheets/README.md for the future Sheets connection.

@@ -1,4 +1,4 @@
-﻿# Dragon Media
+# Dragon Media
 
 Next.js App Router website with a cinematic homepage, service catalog, dedicated specialist pages and a shared responsive footer.
 
@@ -11,11 +11,11 @@ Next.js App Router website with a cinematic homepage, service catalog, dedicated
 
 ## Service pages
 
-Six complete service overviews and 40 specialist pages use a shared design with scoped content, layered motion illustrations, six service-area cards, FAQs and related service suggestions. Menus and cards open direct routes.
+Six complete service overviews and 40 specialist pages use a shared design with scoped content, service-specific floating technology logos, six service-area cards, FAQs and related service suggestions. Menus and cards open direct routes.
 
 See [the service editing guide](src/lib/services/README.md) for content files, ordering and adding a service. Metadata, sitemap, structured data, `llms.txt` and `llms-full.txt` share the service catalog. Run `node scripts/sync-service-routes.mjs` after adding a public route.
 
-The homepage and service routes share `src/components/SiteFooter.jsx`. The project CTA opens the homepage brief editor, which downloads a brief locally; it does not submit enquiries to a backend.
+The homepage and service routes share `src/components/SiteFooter.jsx`. The project CTA opens the shared enquiry form. Server-side validation and the Apps Script connector live at `/api/enquiry`; setup is documented in [the integration guide](integrations/google-sheets/README.md). Without a connector, the form clearly reports that delivery is unavailable; it does not download or claim success. Confirmed submissions open the noindex `/thank-you` page with a Three.js confirmation scene.
 
 ## Validation
 
@@ -29,7 +29,7 @@ Browser checks use installed Chrome and write screenshots to `artifacts/`.
 
 ## Rendering
 
-The homepage uses Three.js for the Earth and water effects. Service illustrations use lightweight CSS perspective layers. Animations respect reduced motion, and service scenes pause offscreen or in hidden tabs. Related suggestions use manual, keyboard-accessible horizontal scrolling.
+The homepage uses Three.js for the Earth and water effects. Service illustrations use local brand SVGs with lightweight floating motion. Delivery stages use a scroll-driven progress journey; service scope uses open rows. A draggable, keyboard-movable quick-actions control links to page sections. Animations respect reduced motion, and service scenes pause offscreen or in hidden tabs. Related suggestions use manual, keyboard-accessible horizontal scrolling.
 
 ## Earth assets
 

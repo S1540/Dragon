@@ -1,4 +1,5 @@
 import SiteFooter from '@/components/SiteFooter';
+import ServiceQuickActions from '@/components/services/detail/ServiceQuickActions';
 import ServiceHeader from '@/components/services/ServiceHeader';
 import './services-pages.css';
 import '@/components/services/detail/ServiceExperience.css';
@@ -8,6 +9,7 @@ export default function ServicesLayout({ children }) {
     <a className="skip-link" href="#service-content">Skip to content</a>
     <ServiceHeader />
     {children}
+    <ServiceQuickActions />
     <SiteFooter />
   </div>;
 }

@@ -1,4 +1,4 @@
-﻿const assert = require('node:assert/strict');
+const assert = require('node:assert/strict');
 const { chromium } = require('@playwright/test');
 const base = process.env.CHECK_URL || 'http://localhost:3100';
 const canonical = 'https://dragonmedia.co.in';
@@ -81,10 +81,8 @@ async function get(path) {
   await page.waitForFunction(() => [...document.querySelectorAll('.service-scene')].find(el => el.checkVisibility())?.dataset.running==='false');
   await page.locator('.footer-main').scrollIntoViewIfNeeded();
   await page.getByRole('button',{name:'Discuss your requirements',exact:true}).click();
-  await page.waitForURL('**/#project');
-  await page.locator('dialog[open] #project-brief').waitFor();
+  await page.locator('.enquiry-dialog[open] [name=name]').waitFor();
   assert.deepEqual(errors,[]);
   console.log('Responsive pages, ordered direct navigation, related slider, FAQ, motion preferences and shared footer CTA passed.');
  } finally {await browser.close();}
 })().catch(error => {console.error(error);process.exit(1);});
-

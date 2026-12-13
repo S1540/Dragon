@@ -1,0 +1,75 @@
+const {chromium}=require('@playwright/test');
+const assert=require('node:assert/strict');
+const base=process.env.CHECK_URL || 'http://localhost:3000';
+const sample={name:'Interface Test',email:'interface@example.com',phone:'+91 9000000000',budget:'₹50,000–₹1 lakh',city:'Noida',service:'API integration',message:'Local automated UI test. No real submission.',consent:true,submissionId:'12345678-1234-1234-1234-123456789012'};
+(async()=>{
+ const post=body=>fetch(base+'/api/enquiry',{method:'POST',headers:{'Content-Type':'application/json','Origin':base},body:JSON.stringify(body)});
+ const available=await fetch(base+'/api/enquiry').then(r=>r.json());
+ assert.equal(available.available,false,'Refuse to run submission tests against a live connector');
+ assert.equal((await post(null)).status,400);
+ assert.equal((await post({})).status,400);
+ assert.equal((await post({...sample,email:'invalid'})).status,400);
+ assert.equal((await post(sample)).status,503,'No false success without a connector');
+ const forbidden=await fetch(base+'/api/enquiry',{method:'POST',headers:{'Content-Type':'application/json','Origin':'https://example.invalid'},body:JSON.stringify(sample)});
+ assert.equal(forbidden.status,403);
+ const sitemap=await fetch(base+'/sitemap.xml').then(r=>r.text());assert(!sitemap.includes('/thank-you'));
+ const thanks=await fetch(base+'/thank-you').then(r=>r.text());assert(thanks.includes('noindex'));
+ const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true,args:['--enable-unsafe-swiftshader']});
+ try{
+  const context=await browser.newContext({viewport:{width:1440,height:1000},reducedMotion:'reduce'});
+  const page=await context.newPage();page.setDefaultTimeout(30000);page.setDefaultNavigationTimeout(120000);
+  const errors=[];let downloads=0;page.on('download',()=>downloads++);page.on('pageerror',e=>errors.push(e.message));
+  await page.goto(base+'/services/website-development',{waitUntil:'networkidle'});
+  const serviceHeader=await page.locator('.dm-original-header').boundingBox();
+  assert(serviceHeader.width>1300,'Header matches homepage scale');
+  assert.equal(await page.locator('.service-page-jumps,.service-orb,.service-stack-layer').count(),0);
+  assert.equal(await page.locator('#specialisms .service-journey').count(),0);
+  assert.equal(await page.locator('#delivery .service-journey').count(),1);
+  const webLogos=await page.locator('.service-floating-logo img').evaluateAll(els=>els.map(el=>el.getAttribute('src')));
+  assert(webLogos.includes('/brands/nextdotjs.svg')&&webLogos.includes('/brands/react.svg')&&webLogos.includes('/brands/nodedotjs.svg'));
+  await page.screenshot({path:'artifacts/service-brand-website-1440.png'});await page.locator('.service-cosmos').scrollIntoViewIfNeeded();assert.equal(await page.locator('.service-cosmos-services li').count(),8);await page.screenshot({path:'artifacts/service-connected-space-1440.png'});assert((await page.locator('#delivery .service-journey').boundingBox()).height<450,'Desktop delivery is compact');const budgetBox=await page.locator('.service-budget').boundingBox(),regionBox=await page.locator('.service-regions').boundingBox();assert(regionBox.y-budgetBox.y-budgetBox.height>=70,'Budget and cities have distinct spacing');
+  await page.getByRole('button',{name:'Page quick actions',exact:true}).click();
+  const quick=page.locator('.service-quick-panel');const qb=await quick.boundingBox();assert(qb.y>=0 && qb.y+qb.height<=1000);
+  await quick.getByRole('link',{name:'Questions & answers'}).click();
+  assert.equal(await page.evaluate(()=>document.activeElement.id),'faq-heading');
+  const move=page.getByRole('button',{name:'Move quick actions; drag or use arrow keys'});
+  const start=await move.boundingBox();await page.mouse.move(start.x+20,start.y+10);await page.mouse.down();await page.mouse.move(900,220,{steps:8});await page.mouse.up();
+  assert((await page.locator('.service-quick').boundingBox()).x<1000);
+  await move.focus();const before=(await page.locator('.service-quick').boundingBox()).x;await page.keyboard.press('ArrowLeft');assert((await page.locator('.service-quick').boundingBox()).x<before);
+  await page.goto(base+'/services/woocommerce-development',{waitUntil:'networkidle'});
+  const wooLogos=await page.locator('.service-floating-logo img').evaluateAll(els=>els.map(el=>el.getAttribute('src')));
+  assert(wooLogos.includes('/brands/woocommerce.svg')&&wooLogos.includes('/brands/wordpress.svg'));assert(!wooLogos.includes('/brands/react.svg'));
+  for(const width of [390,320]){
+   await page.setViewportSize({width,height:900});await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
+   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+   await page.screenshot({path:`artifacts/service-brand-woocommerce-${width}.png`});
+   await page.getByRole('button',{name:'Page quick actions',exact:true}).click();const bounds=await quick.boundingBox();assert(bounds.x>=0&&bounds.x+bounds.width<=width&&bounds.y>=0&&bounds.y+bounds.height<=900,'Movable panel stays in viewport');await page.getByRole('button',{name:'Close quick actions'}).click();
+  }
+  await page.setViewportSize({width:1440,height:1000});
+  let calls=0,ids=[];
+  await page.route('**/api/enquiry',async route=>{
+   if(route.request().method()==='GET')return route.fulfill({json:{available:true}});
+   calls++;const data=route.request().postDataJSON();ids.push(data.submissionId);
+   if(calls===1)return route.fulfill({status:502,json:{ok:false,message:'Could not confirm delivery. Please retry.'}});
+   await context.addCookies([{name:'dm-enquiry-received',value:data.submissionId,url:base,httpOnly:true,sameSite:'Lax'}]);
+   return route.fulfill({json:{ok:true,submissionId:data.submissionId}});
+  });
+  await page.locator('.header-cta').click();
+  const modal=page.locator('.enquiry-dialog');await modal.waitFor({state:'visible'});
+  await modal.locator('[name=name]').fill(sample.name);await modal.locator('[name=email]').fill(sample.email);await modal.locator('[name=phone]').fill(sample.phone);await modal.locator('[name=city]').fill(sample.city);await modal.locator('[name=budget]').fill(sample.budget);await modal.locator('[name=service]').selectOption('custom');await modal.locator('[name=customService]').fill(sample.service);await modal.locator('[name=message]').fill(sample.message);await modal.locator('[name=consent]').check();
+  await page.screenshot({path:'artifacts/enquiry-desktop.png'});
+  await page.setViewportSize({width:390,height:900});await page.screenshot({path:'artifacts/enquiry-mobile.png'});assert.equal(await modal.evaluate(el=>el.scrollWidth>el.clientWidth),false);
+  await modal.getByRole('button',{name:'Send your enquiry'}).click();await modal.getByRole('status').filter({hasText:'Could not confirm'}).waitFor();assert.equal(await modal.locator('[name=email]').inputValue(),sample.email);
+  await modal.getByRole('button',{name:'Send your enquiry'}).click();await page.waitForURL('**/thank-you');assert.equal(ids[0],ids[1],'Retry keeps deduplication ID');
+  await page.getByRole('heading',{name:'Your next chapter starts here.'}).waitFor();const heading=await page.locator('.thankyou-page h1').boundingBox(),scene=await page.locator('.thankyou-scene-wrap').boundingBox();assert(heading.y>=scene.y+scene.height-15,'Confirmation heading does not overlap 3D scene');
+  await page.locator('.thankyou-scene[data-ready=true] canvas').waitFor();
+  await page.screenshot({path:'artifacts/thank-you-mobile.png'});
+  await page.setViewportSize({width:1440,height:1000});await page.screenshot({path:'artifacts/thank-you-desktop.png'});
+  await page.emulateMedia({reducedMotion:'no-preference'});await page.waitForTimeout(300);const first=await page.locator('.thankyou-scene').screenshot();await page.waitForTimeout(350);assert(!first.equals(await page.locator('.thankyou-scene').screenshot()),'Real 3D scene animates');
+  await page.getByRole('button',{name:'Pause animation'}).click();await page.waitForTimeout(100);await page.waitForFunction(()=>document.querySelector('.thankyou-scene').dataset.running==='false');const frames=await page.locator('.thankyou-scene').getAttribute('data-frames');await page.waitForTimeout(250);assert.equal(await page.locator('.thankyou-scene').getAttribute('data-frames'),frames,'3D rendering stops while paused');
+  await page.unroute('**/api/enquiry');await context.clearCookies();await page.goto(base+'/thank-you',{waitUntil:'networkidle'});await page.getByRole('button',{name:'Share your project'}).waitFor();
+  await page.goto(base,{waitUntil:'networkidle'});await page.getByRole('button',{name:'Let’s talk',exact:true}).first().click();await modal.waitFor({state:'visible'});await modal.getByRole('button',{name:'Send your enquiry'}).waitFor();for(const key of ['name','email','phone','city','budget'])await modal.locator('[name='+key+']').fill(sample[key]);await modal.locator('[name=service]').selectOption('custom');await modal.locator('[name=customService]').fill(sample.service);await modal.locator('[name=consent]').check();await modal.getByRole('button',{name:'Send your enquiry'}).click();await modal.getByRole('status').filter({hasText:'temporarily unavailable'}).waitFor();assert.equal(downloads,0,'Enquiry submission never downloads a file');
+  assert.deepEqual(errors,[]);
+  console.log('API validation, unavailable connector, unique logos, homepage width, draggable quick actions, responsive form, retry, simulated success and real 3D confirmation passed. No data sent to Google Sheets.');
+ }finally{await browser.close();}
+})().catch(e=>{console.error(e);process.exit(1);});

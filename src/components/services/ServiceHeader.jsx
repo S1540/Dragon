@@ -74,7 +74,7 @@ export default function ServiceHeader({ onProject }) {
     <nav className="navigation dm-desktop-navigation" aria-label="Main navigation">
       <Link href={homeHref} onClick={close}>Home</Link>
       <Link href={home ? '#strengths' : '/#strengths'} onClick={close}>About</Link>
-      <button ref={desktopService} aria-expanded={servicesOpen} aria-controls="dm-services-panel" onClick={() => setServicesOpen(value => !value)}>Services</button>
+      <button ref={desktopService} aria-expanded={servicesOpen} aria-controls="dm-services-panel" onPointerEnter={event=>{if(event.pointerType==='mouse')setServicesOpen(true);}} onClick={event=>{if(event.detail===0)setServicesOpen(value=>!value);else setServicesOpen(true);}}>Services</button>
       <Link href={home ? '#work' : '/#work'} onClick={close}>Our work</Link>
     </nav>
     {home ? <button className="header-cta" onClick={project}>Let’s talk </button> : <Link className="header-cta" href="/#project" onClick={close}>Let’s talk </Link>}

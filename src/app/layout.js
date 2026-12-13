@@ -3,6 +3,7 @@ import { site } from '@/lib/site';
 import PageMotion from '@/components/PageMotion';
 import ClickParticles from '@/components/ClickParticles';
 import LiquidControls from '@/components/LiquidControls';
+import EnquiryDialog from '@/components/enquiry/EnquiryDialog';
 
 export const metadata = {
   metadataBase: new URL(site.url),
@@ -19,7 +20,7 @@ export default function RootLayout({ children }) {
       data-scroll-behavior="smooth"
       className="h-full antialiased"
     >
-      <body className="min-h-full flex flex-col"><ClickParticles /><PageMotion /><LiquidControls />{children}</body>
+      <body className="min-h-full flex flex-col"><ClickParticles /><PageMotion /><LiquidControls /><EnquiryDialog />{children}</body>
     </html>
   );
 }

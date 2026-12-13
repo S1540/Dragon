@@ -1,7 +1,8 @@
 "use client";
 import dynamic from "next/dynamic";
 import ServiceHeader from "./services/ServiceHeader";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
+import { openEnquiry } from '@/lib/enquiry';
 import Services from "./services/Services";
 import Strengths from "./strengths/Strengths";
 import OurWork from "./work/OurWork";
@@ -31,20 +32,7 @@ const services = [
 ];
 export default function Hero() {
   const [paused, setPaused] = useState(false);
-  const [dialogType, setDialogType] = useState("services");
-  const [brief, setBrief] = useState("");
-  const [saved, setSaved] = useState(false);
   const dialog = useRef(null);
-  useEffect(() => {
-    const openProject = () => {
-      if (window.location.hash !== "#project") return;
-      setDialogType("project");
-      if (!dialog.current.open) dialog.current.showModal();
-    };
-    openProject();
-    window.addEventListener("hashchange", openProject);
-    return () => window.removeEventListener("hashchange", openProject);
-  }, []);
   const cursor = useRef(null);
   const ripple = useRef(null);
   const interaction = useRef({ pulse: 0 });
@@ -76,22 +64,8 @@ export default function Hero() {
     );
   }
   function openDialog(type) {
-    setDialogType(type);
+    if (type === 'project') { dialog.current?.close(); openEnquiry(); return; }
     dialog.current.showModal();
-  }
-  function saveBrief(event) {
-    event.preventDefault();
-    const url = URL.createObjectURL(
-      new Blob(["DRAGON MEDIA — PROJECT BRIEF\n\n" + brief], {
-        type: "text/plain;charset=utf-8",
-      }),
-    );
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "dragon-media-project-brief.txt";
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-    setSaved(true);
   }
   return (
     <main
@@ -200,94 +174,12 @@ export default function Hero() {
           </span>
         </div>
       </section>
-      <Services
-        onExplore={(service) => {
-          if (service) {
-            setBrief(
-              `I'm interested in ${service.title}.\n\nMy project idea: `,
-            );
-            setSaved(false);
-          }
-          openDialog("project");
-        }}
-      />
+      <Services onExplore={service => openEnquiry(service?.title || '')} />
       <Strengths />
       <OurWork />
       <HomeClosing onProject={() => openDialog("project")} />
-      <dialog
-        ref={dialog}
-        className="hero-dialog"
-        aria-labelledby="dialog-title"
-        onClick={(event) => {
-          if (event.target === dialog.current) dialog.current.close();
-        }}
-      >
-        <div className="dialog-inner">
-          <button
-            className="dialog-close"
-            onClick={() => dialog.current.close()}
-            aria-label="Close dialog"
-          >
-            &#10005;
-          </button>
-          <p className="eyebrow">
-            DRAGON MEDIA ·{" "}
-            {dialogType === "services" ? "OUR EXPERTISE" : "YOUR NEXT CHAPTER"}
-          </p>
-          <h2 id="dialog-title">
-            {dialogType === "services"
-              ? "Your ambition. Our expertise."
-              : "Let’s give your idea wings."}
-          </h2>
-          {dialogType === "services" ? (
-            <>
-              <div className="dialog-services">
-                {services.map(([number, title, description]) => (
-                  <div key={number}>
-                    <span>{number}</span>
-                    <h3>{title}</h3>
-                    <p>{description}</p>
-                  </div>
-                ))}
-              </div>
-              <button
-                className="primary-button"
-                onClick={() => setDialogType("project")}
-              >
-                Start a Project
-              </button>
-            </>
-          ) : (
-            <form onSubmit={saveBrief}>
-              <p className="dialog-description">
-                Outline your idea, your audience and what success looks like.
-                Download your brief, ready to share with your Dragon Media
-                contact.
-              </p>
-              <label htmlFor="project-brief">Your project brief</label>
-              <textarea
-                id="project-brief"
-                required
-                minLength={10}
-                rows={5}
-                value={brief}
-                onChange={(event) => {
-                  setBrief(event.target.value);
-                  setSaved(false);
-                }}
-                placeholder="We’re looking to build…"
-              />
-              <button className="primary-button" type="submit">
-                Download project brief
-              </button>
-              <p role="status" className="form-status">
-                {saved
-                  ? "Your brief is downloaded and ready to share."
-                  : "Your brief stays on your device. Nothing is submitted."}
-              </p>
-            </form>
-          )}
-        </div>
+      <dialog ref={dialog} className="hero-dialog" aria-labelledby="dialog-title" onClick={event=>{if(event.target===dialog.current)dialog.current.close();}}>
+        <div className="dialog-inner"><button className="dialog-close" onClick={()=>dialog.current.close()} aria-label="Close dialog">×</button><p className="eyebrow">DRAGON MEDIA / OUR EXPERTISE</p><h2 id="dialog-title">Your ambition. Our expertise.</h2><div className="dialog-services">{services.map(([number,title,description])=><div key={number}><span>{number}</span><h3>{title}</h3><p>{description}</p></div>)}</div><button className="primary-button" onClick={()=>openDialog('project')}>Start a Project</button></div>
       </dialog>
     </main>
   );

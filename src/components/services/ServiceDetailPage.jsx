@@ -4,6 +4,7 @@ import ServiceScene from './detail/ServiceScene';
 import ServiceRegions from './detail/ServiceRegions';
 import ServiceRecommendations from './detail/ServiceRecommendations';
 import WebsiteTypes from './detail/WebsiteTypes';
+import ServiceConstellation from './detail/ServiceConstellation';
 import ServiceFAQ from './ServiceFAQ';
 import { notFound } from "next/navigation";
 import { services, pricingNote } from "@/components/services/data";
@@ -83,7 +84,7 @@ export default function ServiceDetailPage({ slug }) {
           DRAGON MEDIA / {service.label.toUpperCase()}
         </p>
         <h1 id="service-title">{details.title}</h1>
-        <p>{details.summary}</p>
+        <p>{details.summary}{service.slug !== 'web' && ` ${details.audience}`}</p>
         <div className="service-intro-actions">
           <p className="service-price" aria-describedby="service-pricing-note">
             <span>Starting at</span>
@@ -97,26 +98,10 @@ export default function ServiceDetailPage({ slug }) {
         <PricingNote id="service-pricing-note" />
       </section>
       <ServiceScene title={service.label} tools={service.capabilities} variant={service.slug} /></div>
-      <nav className="service-page-jumps" aria-label="On this page"><a href="#specialisms">Explore the scope &#8600;</a><a href="#delivery">Process &amp; deliverables &#8600;</a><a href="#cost-heading">Budget &#8600;</a><a href="#faq-heading">Common questions &#8600;</a></nav>
       <ServiceScope service={service} />
       {service.slug === 'web' && <WebsiteTypes />}
-      <div className="service-detail-grid">
-        <section
-          className="service-detail-section"
-          aria-labelledby="scope-heading"
-        >
-          <h2 id="scope-heading">What we can help with</h2>
-          <p>{service.description}</p>
-          <ul className="service-capabilities">
-            {service.capabilities.map((capability) => (
-              <li key={capability}>{capability}</li>
-            ))}
-          </ul>
-          <p className="service-muted">
-            These are available service areas. Your proposal defines the
-            deliverables included in your agreed price.
-          </p>
-        </section>
+      <ServiceConstellation service={service} />
+      <div className="service-audience-section">
         <section
           className="service-detail-section"
           aria-labelledby="audience-heading"
@@ -129,7 +114,7 @@ export default function ServiceDetailPage({ slug }) {
       </div>
       <ServiceDelivery service={service} />
       <section
-        className="service-detail-section"
+        className="service-detail-section service-budget"
         aria-labelledby="cost-heading"
       >
         <h2 id="cost-heading">What affects your final quote?</h2>
@@ -149,7 +134,7 @@ export default function ServiceDetailPage({ slug }) {
         className="service-detail-section service-faq"
         aria-labelledby="faq-heading"
       >
-        <h2 id="faq-heading">Questions before you start</h2>
+        <div className="closing-heading"><p className="closing-kicker">BEFORE WE BEGIN</p><h2 id="faq-heading">Frequently asked questions</h2></div>
         <ServiceFAQ items={[
           [`How much do ${service.label.toLowerCase()} services cost?`, `The indicative starting estimate is ${service.price}. ${pricingNote}`],
           ...details.faqs,

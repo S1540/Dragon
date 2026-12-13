@@ -1,4 +1,4 @@
-import { serviceHref } from './services/routes';
+﻿import { serviceHref } from "./services/routes";
 const web = "/services/website-development";
 const marketing = "/services/digital-marketing";
 const creative = "/services/creative-business-automation";
@@ -18,13 +18,50 @@ export const serviceGroups = [
     href: web,
     description: "From your first website to a connected product.",
     items: [
-      { id:'website-overview', title:'Website Development · Complete service', description:'The full journey: frontend, backend, databases, accounts, integrations and launch.', href:web, parent:web },
-      item('apis', 'API development & integrations', 'Connect websites, apps and business tools with documented APIs, validation, webhooks and clear failure handling.', web),
-      item('database', 'Database design & development', 'Model your data, permissions, migrations, search and backups around the information your product needs.', web),
-      item('authentication', 'Authentication & user accounts', 'Sign-in, account recovery, roles and permissions designed around your users and business.', web),
-      item('wordpress', 'WordPress development', 'Editable business websites, content models, themes and scoped plugin integrations.', web),
-      item('motion-websites', 'Animated & 3D websites', 'Purposeful scroll animation, interactive product storytelling and lightweight 3D with accessible fallbacks.', web),
-      item('hosting', 'Deployment & maintenance', 'Hosting, domains, release pipelines, monitoring and ongoing updates with clear ownership.', web),
+      {
+        id: "website-overview",
+        title: "Website Development · Complete service",
+        description:
+          "The full journey: frontend, backend, databases, accounts, integrations and launch.",
+        href: web,
+        parent: web,
+      },
+      item(
+        "apis",
+        "API development & integrations",
+        "Connect websites, apps and business tools with documented APIs, validation, webhooks and clear failure handling.",
+        web,
+      ),
+      item(
+        "database",
+        "Database design & development",
+        "Model your data, permissions, migrations, search and backups around the information your product needs.",
+        web,
+      ),
+      item(
+        "authentication",
+        "Authentication & user accounts",
+        "Sign-in, account recovery, roles and permissions designed around your users and business.",
+        web,
+      ),
+      item(
+        "wordpress",
+        "WordPress development",
+        "Editable business websites, content models, themes and scoped plugin integrations.",
+        web,
+      ),
+      item(
+        "motion-websites",
+        "Animated & 3D websites",
+        "Purposeful scroll animation, interactive product storytelling and lightweight 3D with accessible fallbacks.",
+        web,
+      ),
+      item(
+        "hosting",
+        "Deployment & maintenance",
+        "Hosting, domains, release pipelines, monitoring and ongoing updates with clear ownership.",
+        web,
+      ),
       item(
         "frontend",
         "Frontend development",
@@ -108,7 +145,7 @@ export const serviceGroups = [
   },
   {
     title: "Social media",
-    href: serviceHref('social-media'),
+    href: serviceHref("social-media"),
     description: "A consistent presence with a clear reason to follow.",
     items: [
       item(
@@ -179,12 +216,22 @@ export const extraServices = [
   { title: "E-commerce", href: commerce },
   { title: "Mobile apps", href: mobile },
   { title: "SEO & GEO", href: seo },
-  { title: "Business automation", href: serviceHref('automation') },
+  { title: "Business automation", href: serviceHref("automation") },
 ];
 const extra = {
   commerce: [
-    item('shopify', 'Shopify development', 'Hosted stores, custom themes, catalogue setup and app integrations built around your retail workflow.', commerce),
-    item('woocommerce', 'WooCommerce development', 'WordPress commerce with product variations, checkout, payment providers and manageable store operations.', commerce),
+    item(
+      "shopify",
+      "Shopify development",
+      "Hosted stores, custom themes, catalogue setup and app integrations built around your retail workflow.",
+      commerce,
+    ),
+    item(
+      "woocommerce",
+      "WooCommerce development",
+      "WordPress commerce with product variations, checkout, payment providers and manageable store operations.",
+      commerce,
+    ),
     item(
       "storefronts",
       "Storefront & catalogue",
@@ -273,7 +320,9 @@ export function serviceBreakdown(slug, pageSlug) {
       .filter((entry) => entry.parent === path && entry.href !== path),
     ...(extra[slug] || []),
   ];
-  return [...new Map(items.map(entry => [entry.id, entry])).values()].sort(byServiceOrder);
+  return [...new Map(items.map((entry) => [entry.id, entry])).values()].sort(
+    byServiceOrder,
+  );
 }
 export const serviceGuides = {
   web: {
@@ -375,12 +424,82 @@ export const serviceGuides = {
 };
 
 // Every specialism opens its own page; parent services remain complete overviews.
-const serviceOrder = ['website-overview','frontend','backend','apis','database','authentication','business-websites','web-apps','wordpress','motion-websites','redesign','hosting','shopify','woocommerce','storefronts','checkout','store-operations','app-planning','app-development','app-integrations','app-release','google-ads','meta-ads','marketplace-ads','blinkit-ads','chatgpt-ads','measurement','social-media','social-publishing','community','brand-design','ui-ux','ad-creatives','video-generation','video-editing','motion-design','automation','technical-seo','content-seo','local-seo','geo'];
-function byServiceOrder(a,b) { return serviceOrder.indexOf(a.id) - serviceOrder.indexOf(b.id); }
-serviceGroups.forEach(group => group.items.sort(byServiceOrder));
+const serviceOrder = [
+  "website-overview",
+  "frontend",
+  "backend",
+  "apis",
+  "database",
+  "authentication",
+  "business-websites",
+  "web-apps",
+  "wordpress",
+  "motion-websites",
+  "redesign",
+  "hosting",
+  "shopify",
+  "woocommerce",
+  "storefronts",
+  "checkout",
+  "store-operations",
+  "app-planning",
+  "app-development",
+  "app-integrations",
+  "app-release",
+  "google-ads",
+  "meta-ads",
+  "marketplace-ads",
+  "blinkit-ads",
+  "chatgpt-ads",
+  "measurement",
+  "social-media",
+  "social-publishing",
+  "community",
+  "brand-design",
+  "ui-ux",
+  "ad-creatives",
+  "video-generation",
+  "video-editing",
+  "motion-design",
+  "automation",
+  "technical-seo",
+  "content-seo",
+  "local-seo",
+  "geo",
+];
+function byServiceOrder(a, b) {
+  return serviceOrder.indexOf(a.id) - serviceOrder.indexOf(b.id);
+}
+serviceGroups.forEach((group) => group.items.sort(byServiceOrder));
 export const serviceMenuGroups = [
- ...serviceGroups.map(group => group.title === 'Creatives & videos' ? { ...group, items: [...group.items, ...extra.creative] } : group),
- { title: 'E-commerce', href: commerce, items: extra.commerce },
- { title: 'Mobile apps', href: mobile, items: extra.mobile },
- { title: 'SEO & GEO', href: seo, items: extra.seo },
-].map(group => ({ ...group, items: [...group.items].sort(byServiceOrder) })).sort((a,b) => ['Website development','E-commerce','Mobile apps','Performance marketing','Social media','SEO & GEO','Creatives & videos'].indexOf(a.title) - ['Website development','E-commerce','Mobile apps','Performance marketing','Social media','SEO & GEO','Creatives & videos'].indexOf(b.title));
+  ...serviceGroups.map((group) =>
+    group.title === "Creatives & videos"
+      ? { ...group, items: [...group.items, ...extra.creative] }
+      : group,
+  ),
+  { title: "E-commerce", href: commerce, items: extra.commerce },
+  { title: "Mobile apps", href: mobile, items: extra.mobile },
+  { title: "SEO & GEO", href: seo, items: extra.seo },
+]
+  .map((group) => ({ ...group, items: [...group.items].sort(byServiceOrder) }))
+  .sort(
+    (a, b) =>
+      [
+        "Website development",
+        "E-commerce",
+        "Mobile apps",
+        "Performance marketing",
+        "Social media",
+        "SEO & GEO",
+        "Creatives & videos",
+      ].indexOf(a.title) -
+      [
+        "Website development",
+        "E-commerce",
+        "Mobile apps",
+        "Performance marketing",
+        "Social media",
+        "SEO & GEO",
+        "Creatives & videos",
+      ].indexOf(b.title),
+  );

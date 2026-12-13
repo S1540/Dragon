@@ -1,6 +1,6 @@
 import { services, pricingNote } from "@/components/services/data";
 import { site, absoluteUrl } from "./site";
-import { specialistServices, regions } from './services/catalog';
+import { specialistServices, regions } from "./services/catalog";
 
 export const organization = {
   "@type": "Organization",
@@ -22,7 +22,10 @@ export function serviceSchema(service) {
     url,
     description: `${service.description} Indicative starting estimate: ${service.price} INR. ${pricingNote}`,
     provider: { "@id": organization["@id"] },
-    areaServed: regions.map(region => ({ '@type':'City', name:region.name })),
+    areaServed: regions.map((region) => ({
+      "@type": "City",
+      name: region.name,
+    })),
     // A negotiable estimate is not a fixed product price or a guaranteed minimum.
     offers: {
       "@type": "Offer",
@@ -35,12 +38,29 @@ export function serviceSchema(service) {
 }
 
 export function specialistSchema(service) {
- const url = absoluteUrl(service.href);
- return { '@type':'Service', '@id':`${url}#service`, name:service.title, serviceType:service.title, url,
-  description:service.description, provider:organization,
-  areaServed:regions.map(region => ({ '@type':'City', name:region.name })),
-  hasOfferCatalog:{ '@type':'OfferCatalog', name:`${service.title} scope`, itemListElement:service.scope.map(([name,description]) => ({'@type':'Service',name,description})) },
- };
+  const url = absoluteUrl(service.href);
+  return {
+    "@type": "Service",
+    "@id": `${url}#service`,
+    name: service.title,
+    serviceType: service.title,
+    url,
+    description: service.description,
+    provider: organization,
+    areaServed: regions.map((region) => ({
+      "@type": "City",
+      name: region.name,
+    })),
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: `${service.title} scope`,
+      itemListElement: service.scope.map(([name, description]) => ({
+        "@type": "Service",
+        name,
+        description,
+      })),
+    },
+  };
 }
 
 export function catalogSchema(path = "/") {
@@ -60,7 +80,13 @@ export function catalogSchema(path = "/") {
         "@type": "ItemList",
         "@id": `${absoluteUrl(path)}#services`,
         name: "Dragon Media services",
-        itemListElement: [...services.map(service => ({title:service.title, href:`/services/${service.pageSlug}`})), ...specialistServices].map((service, index) => ({
+        itemListElement: [
+          ...services.map((service) => ({
+            title: service.title,
+            href: `/services/${service.pageSlug}`,
+          })),
+          ...specialistServices,
+        ].map((service, index) => ({
           "@type": "ListItem",
           position: index + 1,
           name: service.title,
