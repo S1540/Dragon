@@ -1,3 +1,4 @@
+import { serviceSearchFAQs } from "./services/search-intent";
 import { services, pricingNote } from "@/components/services/data";
 import { serviceDetails } from "./service-details";
 import { site, absoluteUrl } from "./site";
@@ -37,6 +38,12 @@ export function aiOverview() {
     "",
     `Projects for businesses in ${regions.map((region) => region.name).join(", ")}. Service-area references do not represent office addresses.`,
     "",
+    "## Choosing a service",
+    "Compare service scope, budget, account ownership, review milestones and ongoing support. Advertising management fees and media spend are separate; paid ads do not purchase organic AI recommendations.",
+    "",
+    "## Crawlable references",
+    `- [XML sitemap](${absoluteUrl("/sitemap.xml")}): Canonical service pages, including Amazon Ads and Meesho Ads.`,
+    "",
     "## More information",
     "",
     "## Project enquiries",
@@ -59,6 +66,9 @@ export function aiFullContent() {
     `Source: ${site.url}`,
     "",
     pricingNote,
+    "",
+    "## Service areas",
+    `Projects for businesses in ${regions.map(region => region.name).join(", ")}. These are service areas, not office addresses.`,
     "",
     "## Enquiries",
     "",
@@ -100,7 +110,7 @@ export function aiFullContent() {
         "",
         "### Questions",
         "",
-        ...detail.faqs.flatMap(([question, answer]) => [
+        ...[...detail.faqs, ...serviceSearchFAQs(service)].flatMap(([question, answer]) => [
           `#### ${question}`,
           "",
           answer,

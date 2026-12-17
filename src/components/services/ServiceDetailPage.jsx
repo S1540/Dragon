@@ -1,5 +1,8 @@
+import { serviceSearchFAQs } from "@/lib/services/search-intent";
 import Link from "next/link";
-import { ServiceScope, ServiceDelivery } from "./ServiceGuide";
+import { ServiceScope } from "./ServiceGuide";
+import ProjectReadiness from "./detail/ProjectReadiness";
+import { serviceBreakdown } from "@/lib/service-navigation";
 import ServiceScene from "./detail/ServiceScene";
 import ServiceRegions from "./detail/ServiceRegions";
 import ServiceRecommendations from "./detail/ServiceRecommendations";
@@ -8,7 +11,7 @@ import ServiceConstellation from "./detail/ServiceConstellation";
 import ServiceFAQ from "./ServiceFAQ";
 import { notFound } from "next/navigation";
 import { services, pricingNote } from "@/components/services/data";
-import PricingNote from "@/components/services/PricingNote";
+import ServiceHeroCopy from "./detail/ServiceHeroCopy";
 import StructuredData from "@/components/StructuredData";
 import { serviceDetails } from "@/lib/service-details";
 import { organization, serviceSchema } from "@/lib/structured-data";
@@ -80,39 +83,11 @@ export default function ServiceDetailPage({ slug }) {
           <span aria-hidden="true">/</span>
           <span aria-current="page">{service.label}</span>
         </nav>
-        <section className="dm-stage-copy" aria-labelledby="service-title">
-          <div className="dm-stage-heading">
-            <h1 id="service-title">{service.title}</h1>
-            {service.slug === "web" && (
-              <div className="dm-web-intro">
-                <p>
-                  From a first website to a full web application, we build for
-                  businesses across Delhi NCR. We connect responsive design and
-                  purposeful motion with the backend, databases, sign-in and
-                  APIs your product needs.
-                </p>
-                <PricingNote id="service-pricing-note" />
-              </div>
-            )}
-          </div>
-          <div className="dm-stage-actions">
-            <span>
-              From <strong>{service.price}</strong>
-            </span>
-            <Link className="service-button" href="/#project">
-              Discuss your project ↗
-            </Link>
-          </div>
-        </section>
+        <ServiceHeroCopy title={service.title} description={details.summary} price={service.price} />
       </ServiceScene>
-      {service.slug !== "web" && (
-        <div className="dm-service-context" data-reveal="up">
-          <p>{details.summary}</p>
-          <PricingNote id="service-pricing-note" />
-        </div>
-      )}
+
       <ServiceScope service={service} />
-      {service.slug === "web" && <WebsiteTypes />}
+      <WebsiteTypes service={service} items={serviceBreakdown(service.slug, service.pageSlug)} />
       <ServiceConstellation service={service} />
       {/* <div className="service-audience-section">
         <section
@@ -125,24 +100,8 @@ export default function ServiceDetailPage({ slug }) {
           <p>{details.approach}</p>
         </section>
       </div> */}
-      <ServiceDelivery service={service} />
-      <section
-        className="service-detail-section service-budget"
-        aria-labelledby="cost-heading"
-      >
-        <h2 id="cost-heading">What affects your final quote?</h2>
-        <p>
-          The starting estimate is a conversation starter. A simpler scope can
-          cost less; additional features or work can cost more. Share your
-          priorities and budget so we can discuss a suitable scope.
-        </p>
-        <ul className="service-cost-factors">
-          {details.factors.map((factor) => (
-            <li key={factor}>{factor}</li>
-          ))}
-        </ul>
-      </section>
-      <ServiceRegions title={service.label} />
+      <ProjectReadiness service={service} />
+      <ServiceRecommendations category={service.slug} />
       <section
         className="service-detail-section service-faq"
         aria-labelledby="faq-heading"
@@ -158,6 +117,7 @@ export default function ServiceDetailPage({ slug }) {
               `The indicative starting estimate is ${service.price}. ${pricingNote}`,
             ],
             ...details.faqs,
+            ...serviceSearchFAQs(service),
             [
               "How long will the work take?",
               "The schedule depends on the agreed scope, access, content readiness and review rounds. We confirm milestones in the proposal. Share any launch deadline early so we can assess a smaller first phase if needed.",
@@ -177,17 +137,8 @@ export default function ServiceDetailPage({ slug }) {
           ]}
         />
       </section>
-      <ServiceRecommendations category={service.slug} />
-      <section className="service-page-cta" aria-labelledby="discuss-heading">
-        <h2 id="discuss-heading">Tell us what your business needs.</h2>
-        <p>
-          Share your goals, essential features and budget. We can discuss a
-          scope and price that reflect your requirements.
-        </p>
-        <Link className="service-button" href="/#project">
-          Start a project brief
-        </Link>
-      </section>
+      <ServiceRegions title={service.label} />
+
     </main>
   );
 }

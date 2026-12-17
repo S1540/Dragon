@@ -6,6 +6,18 @@ const profile = (audience, tools, scope, faq, related) => ({
   related,
 });
 export const marketingProfiles = {
+ "amazon-ads": profile(
+ "Amazon sellers planning advertising for eligible products.",
+ ["Sponsored Products","Keyword targeting","Product targeting","Campaign reporting"],
+ [["Product readiness","Review eligible listings, stock, imagery and product margins before allocating spend."],["Campaign setup","Agree product selection, keyword and product targeting, bids and daily budgets."],["Performance review","Review attributed sales, advertising cost and inventory before refining the campaign."]],
+ ["Does the fee include Amazon advertising spend?","No. Media spend, seller fees and management are scoped separately. Available ad formats depend on marketplace and account eligibility."],
+ ["marketplace-ads","meesho-ads","store-operations","measurement"]),
+ "meesho-ads": profile(
+ "Meesho suppliers reviewing catalogue promotion and account advertising access.",
+ ["Supplier panel","Catalogue review","Budget planning","Performance review"],
+ [["Account readiness","Check which advertising features are available in your supplier account."],["Catalogue selection","Prioritise eligible products with usable images, reliable stock and sustainable margins."],["Campaign review","Agree budgets and review available campaign reports with returns and product profitability."]],
+ ["Can every Meesho catalogue be advertised?","Advertising depends on the features and eligibility available in the supplier panel. We check account access and catalogue readiness before committing to execution."],
+ ["marketplace-ads","amazon-ads","store-operations","ad-creatives"]),
   "google-ads": profile(
     "Businesses reaching people actively searching for an offer, and brands planning video campaigns.",
     [

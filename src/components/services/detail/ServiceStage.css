@@ -56,7 +56,7 @@ body:has(.dm-track[data-active="true"]) :is(.enquiry-nudge,.service-quick,.water
 .dm-stage .service-breadcrumb > :nth-last-child(-n+2) { display: none; }
 .dm-stage .service-breadcrumb a:last-of-type { color: #8ce4e8; }
 .dm-stage-copy { display: contents; }
-.dm-track[data-service="web"] + #specialisms { padding-top: clamp(60px, 7vw, 112px); }
+.dm-track + #specialisms { padding-top: clamp(60px, 7vw, 112px); }
 .dm-full-sky {
   position: absolute;
   inset: 0;
@@ -65,7 +65,7 @@ body:has(.dm-track[data-active="true"]) :is(.enquiry-nudge,.service-quick,.water
   pointer-events: none;
   z-index: -1;
 }
-.dm-track[data-service="web"] .dm-stage-heading {
+.dm-track .dm-stage-heading {
   text-shadow: 0 1px 6px #061019;
 }
 .dm-stage-heading { width: 100%; position: relative; z-index: 3; }

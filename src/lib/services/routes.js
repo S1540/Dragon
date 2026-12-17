@@ -20,6 +20,8 @@ export const serviceRoutes = {
   "google-ads": "google-ads",
   "chatgpt-ads": "chatgpt-ads",
   "marketplace-ads": "flipkart-ads",
+  "amazon-ads": "amazon-ads",
+  "meesho-ads": "meesho-ads",
   "blinkit-ads": "blinkit-ads",
   measurement: "conversion-tracking",
   "social-media": "social-media-strategy",

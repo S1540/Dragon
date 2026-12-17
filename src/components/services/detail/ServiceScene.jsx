@@ -35,7 +35,7 @@ export default function ServiceScene({ title, serviceKey, children }) {
     const reduce = matchMedia("(prefers-reduced-motion: reduce)");
     const ids = serviceVisuals(serviceKey).map(logo => logo.id);
     const bag = ids[0] === "shopify";
-    const webIntro = serviceKey === "web";
+    const webIntro = true; // Shared Earth-to-logo reveal across every service.
     const intro = stage.querySelector(".dm-web-intro");
     let frame, distance, targets, last, mainSize, iconSize, lift, engine;
     let disposed = false, visible = false, previousTime = 0, elapsed = 0;
@@ -163,9 +163,8 @@ export default function ServiceScene({ title, serviceKey, children }) {
     <div ref={root} className="service-experience-hero dm-track" data-active="true" data-service={serviceKey}>
       <div className="dm-stage">
         {children}
-        {serviceKey === "web" && <canvas className="dm-full-sky" aria-hidden="true" />}
+        <canvas className="dm-full-sky" aria-hidden="true" />
         <div className="dm-orbit" role="group" aria-label={`Tools for ${title}`}>
-          {serviceKey !== "web" && <canvas aria-hidden="true" />}
           {primary && <figure className="dm-origin" data-brand={primary.id}>
             <figcaption>{primary.label}</figcaption>
           </figure>}

@@ -1,4 +1,6 @@
 const sets={
+ 'amazon-ads':['amazon','googleanalytics','googletagmanager','Canva','figma','shopify','woocommerce','meta','googleads','youtube','Flipkart'],
+ 'meesho-ads':['Canva','Flipkart','figma','googleanalytics','googletagmanager','amazon','shopify','woocommerce','meta','instagram','googleads'],
  web:['nextdotjs','react','javascript','tailwindcss','nodedotjs','postgresql','github','express','auth0','gsap','threedotjs'],
  frontend:['react','nextdotjs','javascript','tailwindcss','typescript','figma'],
  backend:['nodedotjs','postgresql','mongodb','redis','docker','postman'],
@@ -11,17 +13,17 @@ const sets={
  wordpress:['wordpress','woocommerce','javascript','css','googleanalytics'],
  'motion-websites':['javascript','react','blender','figma','css'],
  hosting:['vercel','docker','github','nodedotjs','postgresql'],
- commerce:['shopify','woocommerce','wordpress','stripe','paypal','googleanalytics'],
+ commerce:['shopify','woocommerce','wordpress','stripe','paypal','googleanalytics','razorpay','square'],
  storefronts:['shopify','woocommerce','nextdotjs','stripe','figma'],
  shopify:['shopify','javascript','react','nextdotjs','nodedotjs','graphql','stripe'],
  woocommerce:['woocommerce','wordpress','stripe','paypal','googleanalytics'],
- checkout:['stripe','paypal','apple','nodedotjs','postman'],
+ checkout:['stripe','paypal','apple','nodedotjs','postman','razorpay','square'],
  'store-operations':['shopify','woocommerce','n8n','postgresql','postman'],
- marketing:['googleads','meta','instagram','youtube','googleanalytics'],
+ marketing:['googleads','meta','instagram','youtube','googleanalytics','googletagmanager','LinkedIn','Flipkart','amazon'],
  'google-ads':['googleads','youtube','googleanalytics','googletagmanager','google'],
  'meta-ads':['meta','instagram','facebook','googleanalytics','figma'],
  'chatgpt-ads':['ChatGPT','googleanalytics','googletagmanager','figma'],
- 'marketplace-ads':['Flipkart','googleanalytics','figma','davinciresolve'],
+ 'marketplace-ads':['amazon','Flipkart','googleanalytics','googletagmanager','figma','davinciresolve'],
  'blinkit-ads':['Blinkit','figma','googleanalytics','davinciresolve'],
  measurement:['googleanalytics','googletagmanager','googleads','meta','postman'],
  'social-media':['instagram','facebook','LinkedIn','youtube','figma'],
@@ -46,10 +48,19 @@ const sets={
  'local-seo':['google','googlesearchconsole','googleanalytics','wordpress'],
  geo:['ChatGPT','google','googlesearchconsole','wordpress'],
 };
-const labels={expo:'Expo',render:'Render',graphql:'GraphQL',nextdotjs:'Next.js',react:'React',javascript:'JavaScript',typescript:'TypeScript',tailwindcss:'Tailwind CSS',nodedotjs:'Node.js',postgresql:'PostgreSQL',mongodb:'MongoDB',redis:'Redis',shopify:'Shopify',woocommerce:'WooCommerce',wordpress:'WordPress',stripe:'Stripe',paypal:'PayPal',googleads:'Google Ads',googleanalytics:'Analytics',googlesearchconsole:'Search Console',googletagmanager:'Tag Manager',google:'Google',meta:'Meta',instagram:'Instagram',facebook:'Facebook',youtube:'YouTube',figma:'Figma',blender:'Blender',davinciresolve:'DaVinci Resolve',android:'Android',apple:'Apple',firebase:'Firebase',supabase:'Supabase',auth0:'Auth0',n8n:'n8n',docker:'Docker',vercel:'Vercel',github:'GitHub',html5:'HTML5',css:'CSS',postman:'Postman'};
+const labels={razorpay:'Razorpay',square:'Square',amazon:'Amazon',expo:'Expo',render:'Render',graphql:'GraphQL',nextdotjs:'Next.js',react:'React',javascript:'JavaScript',typescript:'TypeScript',tailwindcss:'Tailwind CSS',nodedotjs:'Node.js',postgresql:'PostgreSQL',mongodb:'MongoDB',redis:'Redis',shopify:'Shopify',woocommerce:'WooCommerce',wordpress:'WordPress',stripe:'Stripe',paypal:'PayPal',googleads:'Google Ads',googleanalytics:'Analytics',googlesearchconsole:'Search Console',googletagmanager:'Google Tag Manager',google:'Google',meta:'Meta',instagram:'Instagram',facebook:'Facebook',youtube:'YouTube',figma:'Figma',blender:'Blender',davinciresolve:'DaVinci Resolve',android:'Android',apple:'Apple',firebase:'Firebase',supabase:'Supabase',auth0:'Auth0',n8n:'n8n',docker:'Docker',vercel:'Vercel',github:'GitHub',html5:'HTML5',css:'CSS',postman:'Postman'};
+const families = [
+ [['web','frontend','backend','apis','database','authentication','business-websites','web-apps','redesign','wordpress','motion-websites','hosting'],['nextdotjs','react','javascript','tailwindcss','nodedotjs','postgresql','github','express','auth0','gsap','threedotjs','docker','postman','supabase']],
+ [['commerce','storefronts','shopify','woocommerce','checkout','store-operations'],['shopify','woocommerce','stripe','paypal','razorpay','square','googleanalytics','googletagmanager','wordpress','react','nodedotjs']],
+ [['marketing','google-ads','meta-ads','chatgpt-ads','marketplace-ads','blinkit-ads','measurement','social-media','social-publishing','community'],['googleads','meta','instagram','facebook','youtube','googleanalytics','googletagmanager','LinkedIn','Flipkart','amazon','Canva']],
+ [['creative','brand-design','ad-creatives','video-editing','video-generation','motion-design','ui-ux','automation'],['figma','Canva','blender','davinciresolve','Runway','youtube','instagram','n8n','javascript','react','gsap']],
+ [['mobile','app-planning','app-development','app-integrations','app-release'],['react','expo','android','apple','firebase','render','typescript','github','postman','stripe','nodedotjs']],
+ [['seo','technical-seo','content-seo','local-seo','geo'],['googlesearchconsole','googleanalytics','google','wordpress','nextdotjs','ChatGPT','googletagmanager','javascript','html5','github','vercel']]
+];
 export function serviceVisuals(key) {
   if (!Object.hasOwn(sets, key)) return [];
-  return sets[key].map(id => ({
+  const pool = families.find(([keys]) => keys.includes(key))?.[1] || [];
+  return [...new Set([...sets[key], ...pool])].slice(0, 11).map(id => ({
     id,
     label: labels[id] || ({ express: 'Express', gsap: 'GSAP', threedotjs: 'Three.js' })[id] || id,
   }));

@@ -81,7 +81,7 @@ function figma(group) {
   });
 }
 
-async function model(id, signal) {
+export async function model(id, signal) {
   const body = new THREE.Group();
   if (id === "shopify") bag(body);
   else if (id === "figma") figma(body);

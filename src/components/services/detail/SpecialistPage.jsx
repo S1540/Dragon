@@ -6,9 +6,13 @@ import { specialistSchema } from "@/lib/structured-data";
 import StructuredData from "@/components/StructuredData";
 import ServiceFAQ from "../ServiceFAQ";
 import ServiceScene from "./ServiceScene";
+import ServiceHeroCopy from "./ServiceHeroCopy";
+import ServiceConstellation from "./ServiceConstellation";
 import ServiceRegions from "./ServiceRegions";
 import ServiceRecommendations from "./ServiceRecommendations";
-import ServiceJourney from "./ServiceJourney";
+import ProjectReadiness from "./ProjectReadiness";
+import WebsiteTypes from "./WebsiteTypes";
+import { serviceBreakdown } from "@/lib/service-navigation";
 import ServiceScopeList from "./ServiceScopeList";
 import { absoluteUrl } from "@/lib/site";
 
@@ -65,19 +69,9 @@ export default function SpecialistPage({ slug }) {
           <span>/</span>
           <span aria-current="page">{service.title}</span>
         </nav>
-        <section className="dm-stage-copy" aria-labelledby="service-title">
-          <h1 id="service-title">{service.title}</h1>
-          <div className="dm-stage-actions">
-            <Link className="service-button" href="/#project">Discuss your project ↗</Link>
-          </div>
-        </section>
+        <ServiceHeroCopy title={service.title} description={service.description} />
       </ServiceScene>
-      <div className="dm-service-context" data-reveal="up">
-        <p>{service.description}</p>
-        <div className="service-tools">
-          {service.tools.map(tool => <span key={tool}>{tool}</span>)}
-        </div>
-      </div>
+
       <section
         id="specialisms"
         className="service-guide-section"
@@ -97,72 +91,11 @@ export default function SpecialistPage({ slug }) {
           }))}
         />
       </section>
-      <section
-        id="delivery"
-        className="service-guide-section"
-        aria-labelledby="delivery-title"
-      >
-        <div className="service-section-heading">
-          <p className="service-eyebrow">02 / FROM PLAN TO HANDOVER</p>
-          <h2 id="delivery-title">How we deliver your project.</h2>
-          <p>{service.guide.outcome}</p>
-        </div>
-        <ServiceJourney
-          items={[
-            [
-              "Discover",
-              "Review your audience, existing setup and essential outcome.",
-            ],
-            [
-              "Define",
-              `Agree the ${service.title.toLowerCase()} scope, responsibilities, costs and review milestones.`,
-            ],
-            [
-              "Create",
-              "Work through the agreed deliverables with previews and feedback at the right points.",
-            ],
-            [
-              "Handover",
-              "Verify the scope, organise access and files, and agree the next support needs.",
-            ],
-          ].map(([title, description]) => ({ title, description }))}
-        />
-        <div className="service-handover-grid">
-          <div>
-            <h3>What to bring</h3>
-            <ul>
-              {service.guide.prepare.map((text) => (
-                <li key={text}>{text}</li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <h3>How we evaluate the work</h3>
-            <p>{service.guide.measure}</p>
-          </div>
-        </div>
-      </section>
-      <section
-        className="service-detail-section service-budget"
-        aria-labelledby="budget-heading"
-      >
-        <h2 id="budget-heading">Plan a scope that fits.</h2>
-        <p>
-          Cost depends on the deliverables, your existing setup, integrations
-          and review requirements. Share your priorities and launch date for a
-          tailored proposal.
-        </p>
-        <ul className="service-cost-factors">
-          {service.scope.map(([title]) => (
-            <li key={title}>{title}</li>
-          ))}
-        </ul>
-        <p className="service-muted">
-          Subscriptions, hosting, advertising spend and external licences are
-          itemised separately where relevant.
-        </p>
-      </section>
-      <ServiceRegions title={service.title} />
+      <WebsiteTypes service={service.parent} items={serviceBreakdown(service.parent.slug, service.parent.pageSlug)} />
+      <ServiceConstellation service={service.parent} />
+      <ProjectReadiness service={service} />
+
+      <ServiceRecommendations ids={service.related} />
       <section
         className="service-detail-section service-faq"
         aria-labelledby="faq-heading"
@@ -173,18 +106,8 @@ export default function SpecialistPage({ slug }) {
         </div>
         <ServiceFAQ items={faqs} emitSchema={false} />
       </section>
-      <ServiceRecommendations ids={service.related} />
-      <section className="service-page-cta" aria-labelledby="discuss-heading">
-        <p className="service-eyebrow">LET’S MAKE THE NEXT STEP CLEAR</p>
-        <h2 id="discuss-heading">Your idea. A practical plan.</h2>
-        <p>
-          Tell us what you need from {service.title.toLowerCase()}. We’ll help
-          define the work, the connections and the next step.
-        </p>
-        <Link className="service-button" href="/#project">
-          Start a project brief ↗
-        </Link>
-      </section>
+      <ServiceRegions title={service.title} />
+
     </main>
   );
 }

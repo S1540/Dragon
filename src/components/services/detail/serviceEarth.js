@@ -74,7 +74,7 @@ export function serviceEarth(scene, invalidate, webIntro) {
     get radius() { return radius; },
     resize(w,h) {
       radius = Math.min(w * .49, h * 1.14);
-      if (webIntro) radius = Math.min(w * .33, (h - 160) * .423);
+      if (webIntro) radius = Math.min(w * .42, (h - 160) * .56);
       height = h;
       compact = w < 700 && h > w * .76;
     },

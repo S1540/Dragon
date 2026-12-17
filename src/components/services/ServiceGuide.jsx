@@ -9,7 +9,7 @@ import { servicePlans } from '@/lib/services/plans';
 export function ServiceScope({ service }) {
  const plans = servicePlans[service.slug];
  const items = serviceBreakdown(service.slug, service.pageSlug);
- return <section className={`service-guide-section${service.slug === 'web' ? ' dm-web-pricing' : ''}`} id="specialisms" aria-labelledby="specialisms-title">
+ return <section className={`service-guide-section${service.slug === 'web' ? ' dm-web-pricing' : ''}`} data-service={service.slug} id="specialisms" aria-labelledby="specialisms-title">
   <div className="service-section-heading">
    <p className="service-eyebrow">01 / {plans?.label ?? 'SERVICES & CAPABILITIES'}</p>
    <h2 id="specialisms-title">{plans?.title ?? `What ${service.label.toLowerCase()} includes.`}</h2>

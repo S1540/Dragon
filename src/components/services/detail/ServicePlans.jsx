@@ -46,13 +46,6 @@ export default function ServicePlans({ plans }) {
           </PlanRow>
         ))}
       </div>
-      <aside className="dm-plan-note" data-reveal="up">
-        <div>
-          <h3>{plans.heading}</h3>
-          {plans.notice ? <ul>{plans.notice.map(line => <li key={line}>{line}</li>)}</ul> : <p>{plans.closing}</p>}
-        </div>
-        {plans.closing && <PlanButton>Discuss Your Project</PlanButton>}
-      </aside>
       <p className="dm-plan-terms">{plans.tiers[2].includes && '* '}{plans.terms}</p>
     </>
   );

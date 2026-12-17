@@ -129,6 +129,8 @@ export const serviceGroups = [
         "Plan product advertising around eligible listings, stock, margins and seller account access. Platform approval and fees are separate.",
         marketing,
       ),
+      item("amazon-ads", "Amazon Ads", "Plan Sponsored Products around eligible listings, keyword and product targeting, inventory and campaign budgets. Review advertising spend alongside product margins.", marketing),
+      item("meesho-ads", "Meesho Ads", "Review supplier-panel advertising access, catalogue quality, stock and product margins before planning eligible promotions. Media spend and platform charges are separate.", marketing),
       item(
         "blinkit-ads",
         "Blinkit & quick-commerce ads",
@@ -449,6 +451,8 @@ const serviceOrder = [
   "google-ads",
   "meta-ads",
   "marketplace-ads",
+  "amazon-ads",
+  "meesho-ads",
   "blinkit-ads",
   "chatgpt-ads",
   "measurement",

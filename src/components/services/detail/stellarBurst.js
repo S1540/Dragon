@@ -38,20 +38,25 @@ export function stellarBurst(scene) {
       float d = length(start)*(1.-gather) + radius*.25*gather;
       d += scatter*length(start)*1.45;
       float bright = pow(hash(id+72.),4.);
-      float width = 1. + bright*2.3;
+      // Layered depth with perspective scaling in the CSS-pixel camera.
+      float depth = mix(-720., 260., hash(id+104.));
+      float perspective = 800. / (800. - depth);
+      float width = (.7 + bright*2.3) * perspective;
+      vec2 parallax = vec2(sin(clock*.13+seed*6.),cos(clock*.11+seed*6.))*12.*perspective*(1.-gather);
+      d *= mix(perspective,1.,gather*(1.-scatter));
       float streak = speed*min(length(start)*.08,46.) + sin(scatter*3.14159)*21.;
       vec2 offset = dir*position.x*(width+streak)+vec2(-dir.y,dir.x)*position.y*width;
       point = position.xy;
-      power = (.26+bright*.87)*(.8+.2*sin(clock*1.9+id))*(1.+speed);
+      power = (.18+bright*.87)*mix(.55,1.25,hash(id+104.))*(.8+.2*sin(clock*1.9+id))*(1.+speed);
       power *= 1.-smoothstep(.53,.88,progress);
-      gl_Position = projectionMatrix*modelViewMatrix*vec4(dir*d+offset,-240.,1.);
+      gl_Position = projectionMatrix*modelViewMatrix*vec4(dir*d+offset+parallax,depth,1.);
     }`, `
     varying vec2 point;
     varying float power, seed;
     void main(){
       float d = dot(point,point);
       vec3 color=mix(vec3(.34,.77,1.),vec3(1.,.94,.79),step(.84,seed));
-      gl_FragColor=vec4(color,power*(exp(-4.*d)*.48+exp(-18.*d)));
+      gl_FragColor=vec4(color,power*(exp(-3.*d)*.36+exp(-22.*d)*1.3));
     }`,true);
   const rocks = batch(new THREE.IcosahedronGeometry(1,0), 168, `
     varying vec3 shade;

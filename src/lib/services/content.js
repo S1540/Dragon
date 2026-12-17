@@ -1,6 +1,8 @@
+import { serviceSearchFAQs } from "./search-intent";
 export function specialistFAQs(service) {
   return [
     service.faq,
+    ...serviceSearchFAQs(service),
     [
       `What is included in ${service.title.toLowerCase()}?`,
       `${service.scope.map(([title]) => title).join(", ")} are available scope areas. The proposal confirms the selected deliverables, integrations, review rounds and handover.`,
