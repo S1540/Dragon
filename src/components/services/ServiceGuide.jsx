@@ -3,12 +3,19 @@ import { serviceBreakdown, serviceGuides } from '@/lib/service-navigation';
 import { services } from './data';
 import ServiceJourney from './detail/ServiceJourney';
 import ServiceScopeList from './detail/ServiceScopeList';
+import ServicePlans from './detail/ServicePlans';
+import { servicePlans } from '@/lib/services/plans';
 
 export function ServiceScope({ service }) {
+ const plans = servicePlans[service.slug];
  const items = serviceBreakdown(service.slug, service.pageSlug);
- return <section className="service-guide-section" id="specialisms" aria-labelledby="specialisms-title">
-  <div className="service-section-heading"><p className="service-eyebrow">01 / SERVICES & CAPABILITIES</p><h2 id="specialisms-title">What {service.label.toLowerCase()} includes.</h2><p>Explore the specialist services that make up a complete {service.label.toLowerCase()} project. Each has its own scope, technical requirements and delivery plan. Choose the parts you need now, or combine them into one coordinated project. Follow a service link for its full details.</p></div>
-  <ServiceScopeList items={items} />
+ return <section className={`service-guide-section${service.slug === 'web' ? ' dm-web-pricing' : ''}`} id="specialisms" aria-labelledby="specialisms-title">
+  <div className="service-section-heading">
+   <p className="service-eyebrow">01 / {plans?.label ?? 'SERVICES & CAPABILITIES'}</p>
+   <h2 id="specialisms-title">{plans?.title ?? `What ${service.label.toLowerCase()} includes.`}</h2>
+   {plans ? (plans.intro && <p>{plans.intro}</p>) : <p>Explore the specialist services that make up a complete {service.label.toLowerCase()} project. Each has its own scope, technical requirements and delivery plan. Choose the parts you need now, or combine them into one coordinated project. Follow a service link for its full details.</p>}
+  </div>
+  {plans ? <ServicePlans plans={plans} /> : <ServiceScopeList items={items} />}
   {service.slug === 'marketing' && <p className="service-platform-note">Ad account access, geography and platform approvals are checked before a campaign is scoped. Media spend is separate from management. <a href="https://ads.openai.com/">ChatGPT Ads availability</a> <a href="https://brands.blinkit.com/">Blinkit Brand Central</a> <a href="https://advertising.flipkart.com/">Flipkart Ads</a></p>}
  </section>;
 }

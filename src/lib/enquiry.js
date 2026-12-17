@@ -45,9 +45,9 @@ export function validateEnquiry(input) {
   };
 }
 
-export function openEnquiry(service = "") {
+export function openEnquiry(service = "", plan = "") {
   if (typeof window !== "undefined")
     window.dispatchEvent(
-      new CustomEvent("dragon:enquiry", { detail: { service } }),
+      new CustomEvent("dragon:enquiry", { detail: { service, plan } }),
     );
 }

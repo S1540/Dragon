@@ -29,6 +29,7 @@ const empty = {
 };
 export default function EnquiryDialog() {
   const dialog = useRef(null),
+    packagePrefix = useRef(""),
     form = useRef(null),
     reference = useRef(null),
     previousOverflow = useRef("");
@@ -52,6 +53,10 @@ export default function EnquiryDialog() {
   useEffect(() => {
     const show = (event) => {
       if (dialog.current.open) return;
+      const plan = event?.detail?.plan;
+      const previousPrefix = packagePrefix.current;
+      const prefix = plan ? `Package: ${plan}\n` : "";
+      packagePrefix.current = prefix;
       const chosen =
         event?.detail?.service ||
         choices.find((item) => item.href === window.location.pathname)?.title ||
@@ -59,6 +64,9 @@ export default function EnquiryDialog() {
       if (chosen)
         setValues((current) => ({
           ...current,
+          message: prefix + (current.message.startsWith(previousPrefix)
+            ? current.message.slice(previousPrefix.length)
+            : current.message),
           service: choices.some((item) => item.title === chosen)
             ? chosen
             : "custom",
@@ -270,12 +278,12 @@ export default function EnquiryDialog() {
                 {field("email", "Email address", {
                   type: "email",
                   autoComplete: "email",
-                  placeholder: "you@company.com",
+                  placeholder: "public.dragonmedia@gmail.com",
                 })}
                 {field("phone", "Mobile number", {
                   type: "tel",
                   autoComplete: "tel",
-                  placeholder: "+91 …",
+                  placeholder: "+91 XXXXXXXXXX",
                   maxLength: 24,
                 })}
                 {field("city", "City", {

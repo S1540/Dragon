@@ -11,9 +11,9 @@ export default function PageMotion() {
   const revealed = new WeakSet();
   let observed = new WeakSet();
   const full = 'polygon(0% 0%,100% 0%,100% 100%,0% 100%)';
-  const selector = '.hero-copy > *, [data-reveal], .service-page-intro > *, .service-detail-section, .service-catalog-card, .service-page-cta, .service-section-heading, .service-breakdown-card, .service-process li, .service-handover-grid > div, .service-related-grid > a, #services h2, #strengths h2, #work h2, .dm-work-tabs, .dm-work-caption, .dm-strengths-navigation, .dm-strengths-story, .home-faq-list, .footer-columns > *, .footer-service-index > *, .footer-bottom';
+  const selector = '.hero-copy > *, .dm-stage-copy > *, .dm-orbit, [data-reveal], .service-page-intro > *, .service-detail-section, .service-catalog-card, .service-page-cta, .service-section-heading, .service-breakdown-card, .service-process li, .service-handover-grid > div, .service-related-grid > a, #services h2, #strengths h2, #work h2, .dm-work-tabs, .dm-work-caption, .dm-strengths-navigation, .dm-strengths-story, .home-faq-list, .footer-columns > *, .footer-service-index > *, .footer-bottom';
   function choreography(element) {
-   if (element.matches('.hero-copy > *')) return {
+   if (element.matches('.hero-copy > *, .service-page-intro > :not(h1), .dm-orbit, .dm-plan')) return {
     duration:800,
     frames:[{ opacity:.3, transform:'translate3d(0,12px,0)' }, { opacity:1, transform:'translate3d(0,0,0)' }],
    };
@@ -26,7 +26,7 @@ export default function PageMotion() {
     duration:850,
     frames:[{ opacity:0, transform:'translate3d(0,22px,0)' }, { opacity:1, transform:'translate3d(0,0,0)' }],
    };
-   const heading = element.matches('h2, .closing-heading, .service-section-heading, .service-page-intro > h1');
+   const heading = element.matches('h2, .dm-stage-copy h1, .closing-heading, .service-section-heading, .service-page-intro > h1');
    if (heading) return {
     duration:950,
     frames:[

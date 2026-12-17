@@ -1,5 +1,5 @@
 const sets={
- web:['nextdotjs','react','javascript','tailwindcss','nodedotjs','postgresql','github'],
+ web:['nextdotjs','react','javascript','tailwindcss','nodedotjs','postgresql','github','express','auth0','gsap','threedotjs'],
  frontend:['react','nextdotjs','javascript','tailwindcss','typescript','figma'],
  backend:['nodedotjs','postgresql','mongodb','redis','docker','postman'],
  apis:['postman','nodedotjs','stripe','supabase','github'],
@@ -47,6 +47,10 @@ const sets={
  geo:['ChatGPT','google','googlesearchconsole','wordpress'],
 };
 const labels={expo:'Expo',render:'Render',graphql:'GraphQL',nextdotjs:'Next.js',react:'React',javascript:'JavaScript',typescript:'TypeScript',tailwindcss:'Tailwind CSS',nodedotjs:'Node.js',postgresql:'PostgreSQL',mongodb:'MongoDB',redis:'Redis',shopify:'Shopify',woocommerce:'WooCommerce',wordpress:'WordPress',stripe:'Stripe',paypal:'PayPal',googleads:'Google Ads',googleanalytics:'Analytics',googlesearchconsole:'Search Console',googletagmanager:'Tag Manager',google:'Google',meta:'Meta',instagram:'Instagram',facebook:'Facebook',youtube:'YouTube',figma:'Figma',blender:'Blender',davinciresolve:'DaVinci Resolve',android:'Android',apple:'Apple',firebase:'Firebase',supabase:'Supabase',auth0:'Auth0',n8n:'n8n',docker:'Docker',vercel:'Vercel',github:'GitHub',html5:'HTML5',css:'CSS',postman:'Postman'};
-export function serviceVisuals(key){
- return (sets[key] || sets.web).map(id=>({id,label:labels[id] || id,src:labels[id]?`/brands/${id}.svg`:null}));
+export function serviceVisuals(key) {
+  if (!Object.hasOwn(sets, key)) return [];
+  return sets[key].map(id => ({
+    id,
+    label: labels[id] || ({ express: 'Express', gsap: 'GSAP', threedotjs: 'Three.js' })[id] || id,
+  }));
 }

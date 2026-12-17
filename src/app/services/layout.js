@@ -3,6 +3,7 @@ import ServiceQuickActions from '@/components/services/detail/ServiceQuickAction
 import ServiceHeader from '@/components/services/ServiceHeader';
 import './services-pages.css';
 import '@/components/services/detail/ServiceExperience.css';
+import '@/components/services/detail/ServicePlans.css';
 
 export default function ServicesLayout({ children }) {
   return <div className="service-site">

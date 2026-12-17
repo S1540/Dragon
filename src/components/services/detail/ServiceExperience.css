@@ -1233,6 +1233,33 @@
 .service-quick {
   z-index: 55;
 }
+/* Separate the major sections without adding another frame around panel sections. */
+.service-content:has(> .service-experience-hero) {
+  --section-space: clamp(76px, 9vw, 144px);
+}
+.service-content > .service-experience-hero,
+.service-content > .service-experience-hero ~ :is(section, .service-audience-section):not(.service-page-cta) {
+  margin-bottom: var(--section-space);
+}
+.service-content > .service-experience-hero ~ :is(.service-guide-section, .service-audience-section) {
+  position: relative;
+  margin-top: 0;
+}
+.service-content :is(.service-section-heading, .service-detail-section, .service-page-cta, .closing-heading) > h2::after {
+  content: "";
+  display: block;
+  width: 42px;
+  height: 1px;
+  margin: 25px auto 0;
+  background: linear-gradient(90deg,transparent,#74b6c3,transparent);
+}
+.service-content > .service-experience-hero ~ .service-guide-section > .service-section-heading {
+  margin-bottom: clamp(32px, 4vw, 58px);
+}
+.service-content > .service-experience-hero ~ .service-guide-section .service-eyebrow {
+  color: #85c9d1;
+  font-size: 11px;
+}
 /* Match the homepage section-title rhythm and FAQ treatment. */
 .service-section-heading {
   text-align: center;

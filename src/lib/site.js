@@ -3,7 +3,7 @@ export const site = {
   url: "https://dragonmedia.co.in",
   title: "Website Development & Digital Marketing | Dragon Media",
   description:
-    "Affordable websites from ₹15,000, online stores, mobile apps, SEO and digital marketing for small businesses. Flexible pricing based on your requirements.",
+    "Affordable websites from ₹4,999, online stores, mobile apps, SEO and digital marketing for small businesses. Flexible pricing based on your requirements.",
 };
 
 // Populate only with the business's confirmed public contact details.

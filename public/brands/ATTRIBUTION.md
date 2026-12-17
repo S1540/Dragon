@@ -43,3 +43,5 @@ SVG paths from the pinned Simple Icons package. Logos identify relevant technolo
 - HTML5: https://www.w3.org/html/logo/
 - CSS: https://github.com/CSS-Next/logo.css/blob/bacc20878227204b283c68a6b935f8279e06b0cd/css.svg | Guidelines: https://github.com/CSS-Next/logo.css
 - Postman: https://www.getpostman.com/resources/media-assets/
+
+LinkedIn, OpenAI (ChatGPT), Canva and Flipkart outlines from Simple Icons 11.15.0 for extrusion.

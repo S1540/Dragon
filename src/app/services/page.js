@@ -8,7 +8,7 @@ import { serviceGroups, serviceMenuGroups } from '@/lib/service-navigation';
 
 export const metadata = pageMetadata(
   'Affordable Digital Services for Small Businesses | Dragon Media',
-  'Compare website, e-commerce, mobile app, marketing, SEO and design services. Starting estimates from ₹15,000, with negotiable pricing based on your requirements.',
+  'Compare website, e-commerce, mobile app, marketing, SEO and design services. Starting estimates from ₹3,999, with negotiable pricing based on your requirements.',
   '/services',
 );
 
